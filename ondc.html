@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONDC Integration - Makrbazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ondc.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <svg width="180" height="40" viewBox="0 0 180 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                        <text x="48" y="27" font-family="Inter" font-weight="700" font-size="20" fill="#1E293B">Makrbazar</text>
+                    </svg>
+                </a>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="suppliers.html" class="nav-link">Suppliers</a>
+                    <a href="ondc.html" class="nav-link active">ONDC Network</a>
+                    <a href="index.html#rfq" class="nav-link">Request Quote</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="#" class="btn btn-ghost">Sign In</a>
+                    <a href="index.html#rfq" class="btn btn-primary">Get Quotes</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="ondc-hero">
+        <div class="container">
+            <div class="ondc-hero-grid">
+                <div>
+                    <div class="ondc-badge-pill">
+                        <span class="live-dot"></span>
+                        Connected to ONDC Network
+                    </div>
+                    <h1 class="ondc-hero-title">
+                        Makrbazar is an <span class="text-accent">ONDC Seller Node</span> — India's Open Commerce Network
+                    </h1>
+                    <p class="ondc-hero-desc">
+                        Every manufacturer listed on Makrbazar — from precision engineering to garment & textile production — is discoverable across the entire ONDC ecosystem. Connect with 200+ buyer apps like Paytm, Mystore, Pincode via the Beckn Protocol.
+                    </p>
+                    <div class="ondc-hero-actions">
+                        <a href="#register" class="btn btn-primary btn-lg">Register as Seller Node</a>
+                        <a href="#how-it-works" class="btn btn-ghost btn-lg">How It Works</a>
+                    </div>
+                    <div class="ondc-trust-row">
+                        <div class="ondc-trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/></svg>
+                            DPIIT Recognised
+                        </div>
+                        <div class="ondc-trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/></svg>
+                            Beckn Protocol v1.1
+                        </div>
+                        <div class="ondc-trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/></svg>
+                            India Stack Compliant
+                        </div>
+                    </div>
+                </div>
+                <div class="ondc-network-visual">
+                    <div class="network-center">
+                        <div class="network-hub">
+                            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                                <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                                <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                            </svg>
+                            <span>Makrbazar</span>
+                        </div>
+                        <div class="network-ring">
+                            <div class="network-node" style="top: -50px; left: 50%; transform: translateX(-50%);">
+                                <div class="node-icon ondc">ONDC</div>
+                                <span>Registry</span>
+                            </div>
+                            <div class="network-node" style="right: -70px; top: 30%;">
+                                <div class="node-icon buyer">B</div>
+                                <span>Buyer Apps</span>
+                            </div>
+                            <div class="network-node" style="right: -60px; bottom: 10%;">
+                                <div class="node-icon upi">₹</div>
+                                <span>UPI/Pay</span>
+                            </div>
+                            <div class="network-node" style="left: -70px; top: 30%;">
+                                <div class="node-icon gst">G</div>
+                                <span>GST/Tax</span>
+                            </div>
+                            <div class="network-node" style="left: -60px; bottom: 10%;">
+                                <div class="node-icon digilocker">D</div>
+                                <span>DigiLocker</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="network-stats">
+                        <div class="net-stat">
+                            <div class="net-stat-value">200+</div>
+                            <div class="net-stat-label">Buyer Apps</div>
+                        </div>
+                        <div class="net-stat">
+                            <div class="net-stat-value">₹4,200 Cr</div>
+                            <div class="net-stat-label">GMV on ONDC</div>
+                        </div>
+                        <div class="net-stat">
+                            <div class="net-stat-value">7.5M+</div>
+                            <div class="net-stat-label">Transactions/Month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is ONDC -->
+    <section class="ondc-explainer">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-badge">Open Network</span>
+                <h2 class="section-title">What is ONDC?</h2>
+                <p class="section-description">
+                    ONDC (Open Network for Digital Commerce) is a government-backed open protocol network that democratises digital commerce in India — similar to how UPI revolutionised payments.
+                </p>
+            </div>
+            <div class="explainer-grid">
+                <div class="explainer-card">
+                    <div class="explainer-icon" style="background:#DBEAFE; color:#2563EB;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Open Protocol (Beckn)</h3>
+                    <p>Uses the open-source Beckn Protocol so any buyer app can discover sellers on any seller app — no walled gardens.</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon" style="background:#D1FAE5; color:#059669;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/><path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <h3>Seller Node = More Buyers</h3>
+                    <p>By registering as a Seller Node, your manufacturers are visible to every buyer on the ONDC network — Paytm, Pincode, Mystore, etc.</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon" style="background:#E0E7FF; color:#4F46E5;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>India Stack Native</h3>
+                    <p>Built on India Stack — UPI for payments, Aadhaar/DigiLocker for KYC, GST APIs for invoicing — all in one compliant stack.</p>
+                </div>
+                <div class="explainer-card">
+                    <div class="explainer-icon" style="background:#FEF3C7; color:#D97706;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Government Backed</h3>
+                    <p>Initiated by DPIIT, Ministry of Commerce. No single company controls the network — it's a digital public good.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="ondc-how" id="how-it-works">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-badge">Integration Flow</span>
+                <h2 class="section-title">How Makrbazar Connects to ONDC</h2>
+            </div>
+            <div class="beckn-flow">
+                <div class="flow-step">
+                    <div class="flow-icon buyer-app">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div class="flow-label">Buyer App</div>
+                    <div class="flow-sublabel">Paytm, Pincode, Mystore</div>
+                </div>
+                <div class="flow-arrow">
+                    <svg width="40" height="20" viewBox="0 0 40 20" fill="none"><path d="M0 10H36M30 4l6 6-6 6" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>Beckn /search</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon gateway">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2"/><path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2"/><path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div class="flow-label">ONDC Gateway</div>
+                    <div class="flow-sublabel">Protocol Router</div>
+                </div>
+                <div class="flow-arrow">
+                    <svg width="40" height="20" viewBox="0 0 40 20" fill="none"><path d="M0 10H36M30 4l6 6-6 6" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>Beckn /on_search</span>
+                </div>
+                <div class="flow-step highlighted">
+                    <div class="flow-icon seller">
+                        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#2563EB"/><path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/></svg>
+                    </div>
+                    <div class="flow-label">Makrbazar</div>
+                    <div class="flow-sublabel">Seller Node (BAP/BPP)</div>
+                </div>
+                <div class="flow-arrow">
+                    <svg width="40" height="20" viewBox="0 0 40 20" fill="none"><path d="M0 10H36M30 4l6 6-6 6" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>Catalogue API</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon suppliers-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/><polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div class="flow-label">Suppliers</div>
+                    <div class="flow-sublabel">5,400+ Manufacturers</div>
+                </div>
+            </div>
+
+            <!-- Beckn API Cards -->
+            <div class="beckn-apis">
+                <h3 class="beckn-apis-title">Beckn Protocol API Endpoints</h3>
+                <div class="api-grid">
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/search</div>
+                            <div class="api-desc">Buyer searches for manufacturing capability or product</div>
+                        </div>
+                        <span class="api-status live">Live</span>
+                    </div>
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/on_search</div>
+                            <div class="api-desc">Makrbazar returns matched supplier catalogue</div>
+                        </div>
+                        <span class="api-status live">Live</span>
+                    </div>
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/select</div>
+                            <div class="api-desc">Buyer selects a supplier / product listing</div>
+                        </div>
+                        <span class="api-status live">Live</span>
+                    </div>
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/on_select</div>
+                            <div class="api-desc">Returns price, lead time, and quote details</div>
+                        </div>
+                        <span class="api-status live">Live</span>
+                    </div>
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/init</div>
+                            <div class="api-desc">Initialise order with billing and shipping info</div>
+                        </div>
+                        <span class="api-status beta">Beta</span>
+                    </div>
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/confirm</div>
+                            <div class="api-desc">Confirm order and trigger PO generation</div>
+                        </div>
+                        <span class="api-status beta">Beta</span>
+                    </div>
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/status</div>
+                            <div class="api-desc">Track order, production, and shipment status</div>
+                        </div>
+                        <span class="api-status sandbox">Sandbox</span>
+                    </div>
+                    <div class="api-card">
+                        <div class="api-method post">POST</div>
+                        <div class="api-details">
+                            <div class="api-endpoint">/cancel</div>
+                            <div class="api-desc">Cancel order with reason code and refund flow</div>
+                        </div>
+                        <span class="api-status sandbox">Sandbox</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- India Stack Integrations -->
+    <section class="india-stack">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-badge">India Stack</span>
+                <h2 class="section-title">Integrated India Stack APIs</h2>
+                <p class="section-description">Makrbazar leverages India's digital public infrastructure for KYC, payments, and compliance.</p>
+            </div>
+            <div class="stack-grid">
+                <!-- UPI -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div class="stack-icon upi-icon">₹</div>
+                        <div>
+                            <h3 class="stack-name">UPI Payments</h3>
+                            <span class="stack-provider">via Razorpay / Cashfree</span>
+                        </div>
+                        <span class="stack-status connected">Connected</span>
+                    </div>
+                    <p class="stack-desc">Instant B2B payments using UPI, NEFT/RTGS for large orders, and automated payment reconciliation.</p>
+                    <div class="stack-features">
+                        <span class="stack-feat">UPI Collect</span>
+                        <span class="stack-feat">Bulk Payouts</span>
+                        <span class="stack-feat">Auto Reconcile</span>
+                    </div>
+                    <div class="stack-resource">
+                        <a href="https://www.npci.org.in/what-we-do/upi/product-overview" target="_blank" rel="noopener">NPCI UPI Docs →</a>
+                    </div>
+                </div>
+                <!-- Aadhaar eKYC -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div class="stack-icon aadhaar-icon">A</div>
+                        <div>
+                            <h3 class="stack-name">Aadhaar eKYC</h3>
+                            <span class="stack-provider">via API Setu</span>
+                        </div>
+                        <span class="stack-status connected">Connected</span>
+                    </div>
+                    <p class="stack-desc">Instant supplier and buyer KYC verification using Aadhaar OTP/biometric — fully UIDAI compliant.</p>
+                    <div class="stack-features">
+                        <span class="stack-feat">OTP Auth</span>
+                        <span class="stack-feat">eKYC</span>
+                        <span class="stack-feat">Face Match</span>
+                    </div>
+                    <div class="stack-resource">
+                        <a href="https://apisetu.gov.in" target="_blank" rel="noopener">API Setu Docs →</a>
+                    </div>
+                </div>
+                <!-- DigiLocker -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div class="stack-icon digilocker-icon">DL</div>
+                        <div>
+                            <h3 class="stack-name">DigiLocker</h3>
+                            <span class="stack-provider">via MeitY / API Setu</span>
+                        </div>
+                        <span class="stack-status connected">Connected</span>
+                    </div>
+                    <p class="stack-desc">Fetch verified business documents — GST certificate, MSME Udyam, ISO certificates — directly from DigiLocker.</p>
+                    <div class="stack-features">
+                        <span class="stack-feat">GST Cert</span>
+                        <span class="stack-feat">Udyam/MSME</span>
+                        <span class="stack-feat">PAN Verify</span>
+                    </div>
+                    <div class="stack-resource">
+                        <a href="https://www.digilocker.gov.in/developers" target="_blank" rel="noopener">DigiLocker API →</a>
+                    </div>
+                </div>
+                <!-- GST -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div class="stack-icon gst-icon">GST</div>
+                        <div>
+                            <h3 class="stack-name">GST APIs</h3>
+                            <span class="stack-provider">via GST Network</span>
+                        </div>
+                        <span class="stack-status beta">Beta</span>
+                    </div>
+                    <p class="stack-desc">Auto-generate GST-compliant e-invoices, e-way bills, and file GSTR returns for all B2B transactions.</p>
+                    <div class="stack-features">
+                        <span class="stack-feat">e-Invoice</span>
+                        <span class="stack-feat">e-Way Bill</span>
+                        <span class="stack-feat">GSTR Filing</span>
+                    </div>
+                    <div class="stack-resource">
+                        <a href="https://einvoice1.gst.gov.in" target="_blank" rel="noopener">GST e-Invoice →</a>
+                    </div>
+                </div>
+                <!-- eSign -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div class="stack-icon esign-icon">eS</div>
+                        <div>
+                            <h3 class="stack-name">Aadhaar eSign</h3>
+                            <span class="stack-provider">via eMudhra / DigioSign</span>
+                        </div>
+                        <span class="stack-status beta">Beta</span>
+                    </div>
+                    <p class="stack-desc">Digitally sign purchase orders and contracts using Aadhaar-based eSign — legally valid under IT Act 2000.</p>
+                    <div class="stack-features">
+                        <span class="stack-feat">PO Signing</span>
+                        <span class="stack-feat">NDA</span>
+                        <span class="stack-feat">Contracts</span>
+                    </div>
+                    <div class="stack-resource">
+                        <a href="https://esign.gov.in" target="_blank" rel="noopener">eSign Gateway →</a>
+                    </div>
+                </div>
+                <!-- PAN Verify -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div class="stack-icon pan-icon">PAN</div>
+                        <div>
+                            <h3 class="stack-name">PAN Verification</h3>
+                            <span class="stack-provider">via API Setu / NSDL</span>
+                        </div>
+                        <span class="stack-status connected">Connected</span>
+                    </div>
+                    <p class="stack-desc">Instant PAN verification for supplier onboarding and TDS compliance on B2B payments above threshold.</p>
+                    <div class="stack-features">
+                        <span class="stack-feat">PAN Verify</span>
+                        <span class="stack-feat">TDS 194C/Q</span>
+                        <span class="stack-feat">Form 26AS</span>
+                    </div>
+                    <div class="stack-resource">
+                        <a href="https://apisetu.gov.in" target="_blank" rel="noopener">API Setu PAN →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting Started / Register -->
+    <section class="ondc-register" id="register">
+        <div class="container">
+            <div class="register-grid">
+                <div class="register-content">
+                    <span class="section-badge">Get Started</span>
+                    <h2 class="section-title">Join the ONDC Network as a Seller</h2>
+                    <p class="section-description">
+                        Follow these steps to connect your manufacturing business to India's open commerce network.
+                    </p>
+                    <div class="register-steps">
+                        <div class="reg-step">
+                            <div class="reg-step-num">1</div>
+                            <div>
+                                <h4>Register on API Setu</h4>
+                                <p>Get API keys for Aadhaar eKYC, PAN verification, and DigiLocker from <a href="https://apisetu.gov.in" target="_blank">APISetu.gov.in</a></p>
+                            </div>
+                        </div>
+                        <div class="reg-step">
+                            <div class="reg-step-num">2</div>
+                            <div>
+                                <h4>Partner with a PSP / Aggregator</h4>
+                                <p>Use Razorpay, Cashfree, or eMudhra for UPI and eSign — they're already licensed and India Stack-compliant.</p>
+                            </div>
+                        </div>
+                        <div class="reg-step">
+                            <div class="reg-step-num">3</div>
+                            <div>
+                                <h4>Test on ONDC Staging</h4>
+                                <p>Use the ONDC Staging environment and India Stack Sandbox to test all API flows before going live.</p>
+                            </div>
+                        </div>
+                        <div class="reg-step">
+                            <div class="reg-step-num">4</div>
+                            <div>
+                                <h4>Go Live on Makrbazar + ONDC</h4>
+                                <p>Once certified, your listings become visible across 200+ ONDC buyer apps automatically.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="register-form-card">
+                    <h3>Register as ONDC Seller Node</h3>
+                    <p class="form-subtitle">We'll guide you through the entire integration process</p>
+                    <form class="ondc-form" id="ondcForm">
+                        <div class="form-group">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-input" placeholder="Your Manufacturing Co. Pvt Ltd">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">GSTIN</label>
+                                <input type="text" class="form-input" placeholder="22AAAAA0000A1Z5">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Udyam / MSME No.</label>
+                                <input type="text" class="form-input" placeholder="UDYAM-XX-00-0000000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Primary Capability</label>
+                            <select class="form-select">
+                                <option value="">Select manufacturing type...</option>
+                                <option>CNC Machining</option>
+                                <option>Sheet Metal Fabrication</option>
+                                <option>PCB Assembly</option>
+                                <option>Injection Molding</option>
+                                <option>Casting & Forging</option>
+                                <option>3D Printing</option>
+                                <option>Welding & Fabrication</option>
+                                <option>Garment Manufacturing (Cut & Sew)</option>
+                                <option>Textile Production & Dyeing</option>
+                                <option>Knitwear Manufacturing</option>
+                                <option>Uniforms & Workwear</option>
+                                <option>Private Label Apparel</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Business Email</label>
+                            <input type="email" class="form-input" placeholder="cto@yourcompany.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Integration Preference</label>
+                            <select class="form-select">
+                                <option>Self-Integrate (Developer)</option>
+                                <option>Managed Integration (Makrbazar Team)</option>
+                                <option>Partner PSP (Razorpay/Cashfree)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Submit & Start Integration
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </button>
+                    </form>
+                    <div class="form-footer">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 15C11.866 15 15 11.866 15 8C15 4.134 11.866 1 8 1C4.134 1 1 4.134 1 8C1 11.866 4.134 15 8 15Z" stroke="#22C55E" stroke-width="2"/><path d="M5 8L7 10L11 6" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/></svg>
+                        Free registration • DPIIT compliant • Sandbox access in 24 hrs
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="ondc-resources">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-badge">Resources</span>
+                <h2 class="section-title">Key Technical Resources</h2>
+            </div>
+            <div class="resources-grid">
+                <a href="https://ondc.org" target="_blank" rel="noopener" class="resource-card">
+                    <div class="resource-icon" style="background:#DBEAFE;color:#2563EB;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10A15.3 15.3 0 0 1 8 12a15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div>
+                        <h4>ONDC.org</h4>
+                        <p>Official portal, staging environment, and Beckn protocol specifications</p>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="resource-arrow"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </a>
+                <a href="https://apisetu.gov.in" target="_blank" rel="noopener" class="resource-card">
+                    <div class="resource-icon" style="background:#D1FAE5;color:#059669;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div>
+                        <h4>APISetu.gov.in</h4>
+                        <p>Government API gateway — Aadhaar, PAN, DigiLocker, and 300+ APIs</p>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="resource-arrow"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </a>
+                <a href="https://indiastack.org" target="_blank" rel="noopener" class="resource-card">
+                    <div class="resource-icon" style="background:#F3E8FF;color:#7C3AED;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2"/><path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2"/><path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div>
+                        <h4>IndiaStack.org</h4>
+                        <p>Full documentation on UPI, Aadhaar, DigiLocker, and eSign integrations</p>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="resource-arrow"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </a>
+                <a href="https://beckn.network" target="_blank" rel="noopener" class="resource-card">
+                    <div class="resource-icon" style="background:#FEF3C7;color:#D97706;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><polyline points="16 18 22 12 16 6" stroke="currentColor" stroke-width="2"/><polyline points="8 6 2 12 8 18" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <div>
+                        <h4>Beckn Protocol</h4>
+                        <p>Open-source protocol specs, SDKs, and reference implementations</p>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="resource-arrow"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <svg width="140" height="32" viewBox="0 0 180 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                        <text x="48" y="27" font-family="Inter" font-weight="700" font-size="20" fill="#1E293B">Makrbazar</text>
+                    </svg>
+                    <p class="footer-tagline">India's B2B manufacturing marketplace, now an ONDC Seller Node.</p>
+                    <div class="footer-contact">
+                        <a href="mailto:procurement@makrbazar.com">procurement@makrbazar.com</a>
+                        <span>+91 80 1234 5678</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="suppliers.html">Suppliers</a></li>
+                            <li><a href="ondc.html">ONDC Network</a></li>
+                            <li><a href="index.html#rfq">Request Quote</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>India Stack</h4>
+                        <ul>
+                            <li><a href="https://apisetu.gov.in" target="_blank">API Setu</a></li>
+                            <li><a href="https://ondc.org" target="_blank">ONDC Portal</a></li>
+                            <li><a href="https://indiastack.org" target="_blank">IndiaStack.org</a></li>
+                            <li><a href="https://beckn.network" target="_blank">Beckn Protocol</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">ONDC Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Makrbazar. All rights reserved. ONDC Seller Node registered under DPIIT.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="ondc.js"></script>
+</body>
+</html>

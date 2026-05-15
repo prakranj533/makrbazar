@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verified Suppliers - Makrbazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="suppliers.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <svg width="180" height="40" viewBox="0 0 180 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                        <text x="48" y="27" font-family="Inter" font-weight="700" font-size="20" fill="#1E293B">Makrbazar</text>
+                    </svg>
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <div class="nav-item has-dropdown">
+                        <button class="nav-link" aria-expanded="false">
+                            Solutions
+                            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12">
+                                <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="dropdown">
+                            <div class="dropdown-grid">
+                                <a href="#" class="dropdown-item">
+                                    <div class="dropdown-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#2563EB" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="dropdown-title">Electronics Manufacturing</div>
+                                        <div class="dropdown-desc">PCB assembly, product integration</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <div class="dropdown-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <circle cx="12" cy="12" r="10" stroke="#2563EB" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="dropdown-title">Precision Components</div>
+                                        <div class="dropdown-desc">CNC machining, tight tolerances</div>
+                                    </div>
+                                </a>
+                                <a href="?category=garment" class="dropdown-item">
+                                    <div class="dropdown-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M20.38 3.45l-4.66 2-.66 11.5a2.5 2.5 0 0 1-2.5 2.5h-1.12a2.5 2.5 0 0 1-2.5-2.5L8.28 5.45l-4.66-2A1 1 0 0 1 4 2h3.58a1 1 0 0 1 .91.59L9 4h6l.51-1.41A1 1 0 0 1 17.42 2H21a1 1 0 0 1-.62 1.45z" stroke="#C2410C" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="dropdown-title">Garment Manufacturing</div>
+                                        <div class="dropdown-desc">Cut & sew, apparel production</div>
+                                    </div>
+                                </a>
+                                <a href="?category=textile" class="dropdown-item">
+                                    <div class="dropdown-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" stroke="#7C3AED" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="dropdown-title">Textile Production</div>
+                                        <div class="dropdown-desc">Fabrics, dyeing, printing</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="suppliers.html" class="nav-link active">Suppliers</a>
+                    <a href="index.html#rfq" class="nav-link">Request Quote</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="#" class="btn btn-ghost">Sign In</a>
+                    <a href="index.html#rfq" class="btn btn-primary">Get Quotes</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Suppliers Page -->
+    <main class="suppliers-page">
+        <!-- Search Header -->
+        <div class="suppliers-header">
+            <div class="container">
+                <h1 class="suppliers-title">Find Verified Suppliers</h1>
+                <p class="suppliers-subtitle">Browse 5,400+ certified manufacturers across 25 countries</p>
+                
+                <div class="search-bar">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search by company name, capability, or location..." id="supplierSearch">
+                    <button class="search-btn">Search</button>
+                </div>
+                
+                <div class="quick-filters">
+                    <span class="quick-label">Popular:</span>
+                    <button class="quick-chip active" data-filter="all">All Suppliers</button>
+                    <button class="quick-chip" data-filter="cnc">CNC Machining</button>
+                    <button class="quick-chip" data-filter="sheet">Sheet Metal</button>
+                    <button class="quick-chip" data-filter="pcb">PCB Assembly</button>
+                    <button class="quick-chip" data-filter="garment">Garment Manufacturing</button>
+                    <button class="quick-chip" data-filter="textile">Textile Production</button>
+                    <button class="quick-chip" data-filter="3d">3D Printing</button>
+                    <button class="quick-chip" data-filter="injection">Injection Molding</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="suppliers-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-section">
+                        <div class="filter-header">
+                            <h3>Filters</h3>
+                            <button class="clear-filters" id="clearFilters">Clear all</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title">Capabilities</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="cnc" checked>
+                                <span class="checkmark"></span>
+                                <span class="label-text">CNC Machining</span>
+                                <span class="count">1,240</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="sheet">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Sheet Metal</span>
+                                <span class="count">892</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="injection">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Injection Molding</span>
+                                <span class="count">654</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="casting">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Casting & Forging</span>
+                                <span class="count">428</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="pcb">
+                                <span class="checkmark"></span>
+                                <span class="label-text">PCB Assembly</span>
+                                <span class="count">567</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="3d">
+                                <span class="checkmark"></span>
+                                <span class="label-text">3D Printing</span>
+                                <span class="count">334</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="welding">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Welding & Fabrication</span>
+                                <span class="count">756</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="garment">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Garment Manufacturing</span>
+                                <span class="count">1,850</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="textile">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Textile Production</span>
+                                <span class="count">920</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title">Location</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="india" checked>
+                                <span class="checkmark"></span>
+                                <span class="label-text">India</span>
+                                <span class="count">2,100</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="china">
+                                <span class="checkmark"></span>
+                                <span class="label-text">China</span>
+                                <span class="count">1,450</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="usa">
+                                <span class="checkmark"></span>
+                                <span class="label-text">United States</span>
+                                <span class="count">680</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="vietnam">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Vietnam</span>
+                                <span class="count">320</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="mexico">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Mexico</span>
+                                <span class="count">245</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="germany">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Germany</span>
+                                <span class="count">189</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title">Certifications</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="iso9001">
+                                <span class="checkmark"></span>
+                                <span class="label-text">ISO 9001</span>
+                                <span class="count">4,200</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="as9100">
+                                <span class="checkmark"></span>
+                                <span class="label-text">AS9100 (Aerospace)</span>
+                                <span class="count">340</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="iatf16949">
+                                <span class="checkmark"></span>
+                                <span class="label-text">IATF 16949 (Automotive)</span>
+                                <span class="count">520</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="iso13485">
+                                <span class="checkmark"></span>
+                                <span class="label-text">ISO 13485 (Medical)</span>
+                                <span class="count">180</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="nadcap">
+                                <span class="checkmark"></span>
+                                <span class="label-text">NADCAP</span>
+                                <span class="count">95</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title">Supplier Tier</h4>
+                        <div class="filter-options">
+                            <label class="filter-radio">
+                                <input type="radio" name="tier" value="all" checked>
+                                <span class="radiomark"></span>
+                                <span class="label-text">All Tiers</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="tier" value="tier1">
+                                <span class="radiomark"></span>
+                                <span class="label-text">Tier 1 (Direct OEM)</span>
+                                <span class="count">890</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="tier" value="tier2">
+                                <span class="radiomark"></span>
+                                <span class="label-text">Tier 2</span>
+                                <span class="count">2,100</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="tier" value="tier3">
+                                <span class="radiomark"></span>
+                                <span class="label-text">Tier 3+</span>
+                                <span class="count">2,410</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title">Minimum Rating</h4>
+                        <div class="rating-filter">
+                            <label class="filter-radio">
+                                <input type="radio" name="rating" value="4.5">
+                                <span class="radiomark"></span>
+                                <span class="stars">★★★★★</span>
+                                <span class="label-text">4.5 & up</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="rating" value="4.0" checked>
+                                <span class="radiomark"></span>
+                                <span class="stars">★★★★☆</span>
+                                <span class="label-text">4.0 & up</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="rating" value="3.0">
+                                <span class="radiomark"></span>
+                                <span class="stars">★★★☆☆</span>
+                                <span class="label-text">3.0 & up</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Results -->
+                <div class="results-section">
+                    <div class="results-header">
+                        <div class="results-count">
+                            Showing <strong>1,240</strong> suppliers
+                        </div>
+                        <div class="results-sort">
+                            <label>Sort by:</label>
+                            <select class="sort-select">
+                                <option value="relevance">Relevance</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="projects">Most Projects</option>
+                                <option value="recent">Recently Active</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Active Filters -->
+                    <div class="active-filters">
+                        <span class="active-chip">
+                            CNC Machining
+                            <button class="remove-chip">×</button>
+                        </span>
+                        <span class="active-chip">
+                            India
+                            <button class="remove-chip">×</button>
+                        </span>
+                        <span class="active-chip">
+                            Rating 4.0+
+                            <button class="remove-chip">×</button>
+                        </span>
+                    </div>
+
+                    <!-- Suppliers Grid -->
+                    <div class="suppliers-results">
+                        <!-- Supplier Card 1 -->
+                        <div class="supplier-card featured">
+                            <div class="supplier-badge">Makrbazar Verified</div>
+                            <div class="supplier-header">
+                                <div class="supplier-logo">PT</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">Precision Tech Industries</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Pune, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★★</span>
+                                        <span class="rating-value">4.9</span>
+                                        <span class="rating-count">(127 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="supplier-tags">
+                                <span class="tag capability">CNC Machining</span>
+                                <span class="tag capability">5-Axis Milling</span>
+                                <span class="tag capability">Precision Grinding</span>
+                                <span class="tag industry">Aerospace</span>
+                                <span class="tag industry">Automotive</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹50M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">350</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">850+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge as">AS9100</span>
+                                <span class="cert-badge iatf">IATF 16949</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 2 -->
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #059669;">AM</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">Advanced Metalworks Ltd</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Bengaluru, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★★</span>
+                                        <span class="rating-value">4.7</span>
+                                        <span class="rating-count">(89 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="supplier-tags">
+                                <span class="tag capability">Sheet Metal</span>
+                                <span class="tag capability">Laser Cutting</span>
+                                <span class="tag capability">Welding</span>
+                                <span class="tag industry">Energy</span>
+                                <span class="tag industry">Heavy Equipment</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹120M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">520</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">25</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">1,200+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge iso">ISO 14001</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 3 -->
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #7C3AED;">EC</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">Electro Components Pvt Ltd</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Chennai, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★☆</span>
+                                        <span class="rating-value">4.5</span>
+                                        <span class="rating-count">(156 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="supplier-tags">
+                                <span class="tag capability">PCB Assembly</span>
+                                <span class="tag capability">SMT</span>
+                                <span class="tag capability">Box Build</span>
+                                <span class="tag industry">Electronics</span>
+                                <span class="tag industry">IoT</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹80M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">280</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">12</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">2,400+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge iso">ISO 14001</span>
+                                <span class="cert-badge iso">ISO 13485</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 4 -->
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #DC2626;">MF</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">MegaForge Industries</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Ahmedabad, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★★</span>
+                                        <span class="rating-value">4.8</span>
+                                        <span class="rating-count">(72 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="supplier-tags">
+                                <span class="tag capability">Casting</span>
+                                <span class="tag capability">Forging</span>
+                                <span class="tag capability">Heat Treatment</span>
+                                <span class="tag industry">Automotive</span>
+                                <span class="tag industry">Defense</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹200M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">750</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">32</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">600+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge iatf">IATF 16949</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 5 -->
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #2563EB;">TP</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">TechPlast Solutions</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Mumbai, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★☆</span>
+                                        <span class="rating-value">4.4</span>
+                                        <span class="rating-count">(203 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="supplier-tags">
+                                <span class="tag capability">Injection Molding</span>
+                                <span class="tag capability">Blow Molding</span>
+                                <span class="tag capability">Tooling</span>
+                                <span class="tag industry">Consumer</span>
+                                <span class="tag industry">Medical</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹45M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">180</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">1,500+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge iso">ISO 13485</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 6 -->
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #D97706;">RP</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">RapidProto 3D</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Hyderabad, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★★</span>
+                                        <span class="rating-value">4.9</span>
+                                        <span class="rating-count">(67 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="supplier-tags">
+                                <span class="tag capability">3D Printing</span>
+                                <span class="tag capability">SLA/SLS</span>
+                                <span class="tag capability">FDM</span>
+                                <span class="tag capability">Metal 3D</span>
+                                <span class="tag industry">Prototyping</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹15M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">45</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">5</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">3,200+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 7 - Garment -->
+                        <div class="supplier-card featured">
+                            <div class="supplier-badge">Apparel Leader</div>
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #BE185D;">VF</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">Vardhman Fabrics Ltd</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Ludhiana, Punjab, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★★</span>
+                                        <span class="rating-value">4.8</span>
+                                        <span class="rating-count">(312 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="supplier-tags">
+                                <span class="tag capability">Cut & Sew</span>
+                                <span class="tag capability">Knitwear</span>
+                                <span class="tag capability">Woven Fabrics</span>
+                                <span class="tag industry">Fashion</span>
+                                <span class="tag industry">Corporate Uniforms</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹180M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">1,200</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">28</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">5,800+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge iso">GOTS</span>
+                                <span class="cert-badge iso">OEKO-TEX</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 8 - Garment/Tirupur -->
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #C2410C;">TG</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">Tirupur Garments Pvt Ltd</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Tirupur, Tamil Nadu, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★★</span>
+                                        <span class="rating-value">4.6</span>
+                                        <span class="rating-count">(178 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="supplier-tags">
+                                <span class="tag capability">T-Shirts</span>
+                                <span class="tag capability">Activewear</span>
+                                <span class="tag capability">Embroidery</span>
+                                <span class="tag industry">Export</span>
+                                <span class="tag industry">Private Label</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹95M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">680</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">3,200+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge iso">SA8000</span>
+                                <span class="cert-badge iso">WRAP</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+
+                        <!-- Supplier Card 9 - Textile -->
+                        <div class="supplier-card">
+                            <div class="supplier-header">
+                                <div class="supplier-logo" style="background: #7C2D12;">TS</div>
+                                <div class="supplier-info">
+                                    <h3 class="supplier-name">Textile Solutions India</h3>
+                                    <div class="supplier-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        Surat, Gujarat, India
+                                    </div>
+                                    <div class="supplier-rating">
+                                        <span class="stars">★★★★☆</span>
+                                        <span class="rating-value">4.5</span>
+                                        <span class="rating-count">(94 reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="save-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 5C5 3.34315 6.34315 2 8 2H16C17.6569 2 19 3.34315 19 5V21L12 17.5L5 21V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="supplier-tags">
+                                <span class="tag capability">Fabric Dyeing</span>
+                                <span class="tag capability">Digital Printing</span>
+                                <span class="tag capability">Yarn Production</span>
+                                <span class="tag industry">Home Textiles</span>
+                                <span class="tag industry">Industrial</span>
+                            </div>
+
+                            <div class="supplier-stats-row">
+                                <div class="stat">
+                                    <div class="stat-value">₹140M+</div>
+                                    <div class="stat-label">Revenue</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">420</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">22</div>
+                                    <div class="stat-label">Years</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">1,800+</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+
+                            <div class="supplier-certifications">
+                                <span class="cert-badge iso">ISO 9001</span>
+                                <span class="cert-badge iso">GOTS</span>
+                            </div>
+
+                            <div class="supplier-actions">
+                                <a href="#" class="btn btn-primary">Request Quote</a>
+                                <a href="#" class="btn btn-ghost">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="page-btn" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Previous
+                        </button>
+                        <div class="page-numbers">
+                            <button class="page-number active">1</button>
+                            <button class="page-number">2</button>
+                            <button class="page-number">3</button>
+                            <span class="page-ellipsis">...</span>
+                            <button class="page-number">62</button>
+                        </div>
+                        <button class="page-btn">
+                            Next
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Compare Bar (Sticky) -->
+    <div class="compare-bar" id="compareBar">
+        <div class="container">
+            <div class="compare-content">
+                <div class="compare-count">
+                    <span class="compare-number">3</span> suppliers selected
+                </div>
+                <div class="compare-actions">
+                    <button class="btn btn-ghost" id="clearCompare">Clear</button>
+                    <button class="btn btn-primary">Compare Suppliers</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <svg width="140" height="32" viewBox="0 0 180 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                        <text x="48" y="27" font-family="Inter" font-weight="700" font-size="20" fill="#1E293B">Makrbazar</text>
+                    </svg>
+                    <p class="footer-tagline">The B2B manufacturing marketplace connecting buyers with verified suppliers worldwide.</p>
+                    <div class="footer-contact">
+                        <a href="mailto:procurement@makrbazar.com">procurement@makrbazar.com</a>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="#">CNC Machining</a></li>
+                            <li><a href="#">Sheet Metal</a></li>
+                            <li><a href="#">Injection Molding</a></li>
+                            <li><a href="#">PCB Assembly</a></li>
+                            <li><a href="#">Garment Manufacturing</a></li>
+                            <li><a href="#">Textile Production</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="suppliers.html">Supplier Directory</a></li>
+                            <li><a href="#">Design Guides</a></li>
+                            <li><a href="#">Cost Calculator</a></li>
+                            <li><a href="#">Case Studies</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Makrbazar. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="suppliers.js"></script>
+</body>
+</html>
