@@ -389,6 +389,15 @@ const SEED_ORDERS = [
 ];
 
 // Helpers
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 function formatINR(amount) {
     return '₹' + Math.round(amount).toLocaleString('en-IN');
 }
@@ -532,13 +541,15 @@ function saveStoredBids(bidsMap) {
             isMe: false
         }));
 
+        let anonCounter = 0;
         Object.entries(allStoredBids).forEach(([msmeId, ordersMap]) => {
             const bid = ordersMap && ordersMap[order.id];
             if (!bid) return;
             const isMe = msmeId === session.id;
+            if (!isMe) anonCounter += 1;
             ladder.push({
-                bidder: isMe ? `${session.companyName} (You)` : (bid.bidderName || 'Registered MSME'),
-                city: bid.dispatchFrom || (isMe ? session.city : 'India'),
+                bidder: isMe ? `${session.companyName} (You)` : `Verified MSME #${anonCounter}`,
+                city: isMe ? (bid.dispatchFrom || session.city) : (bid.bidderState || 'India'),
                 amount: bid.amount,
                 leadDays: bid.leadDays,
                 submittedAt: bid.submittedAtLabel || 'Just now',
@@ -938,7 +949,7 @@ function saveStoredBids(bidsMap) {
                     <div>
                         <div class="spec-label">Lead Time &amp; Terms</div>
                         <div style="font-size: 13.5px; font-weight: 600; color: var(--gray-800);">${bid.leadDays} days</div>
-                        <div style="font-size: 11.5px; color: var(--gray-500);">${bid.paymentTerms}</div>
+                        <div style="font-size: 11.5px; color: var(--gray-500);">${escapeHtml(bid.paymentTerms)}</div>
                     </div>
 
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -1022,12 +1033,12 @@ function saveStoredBids(bidsMap) {
         document.getElementById('modalBidLadder').innerHTML = ladder.map((b, i) => `
             <div class="bid-ladder-row ${i === 0 ? 'is-l1' : ''} ${b.isMe ? 'is-me' : ''}">
                 <div>
-                    <strong>L${i + 1} · ${b.bidder}</strong>
-                    <div style="font-size: 11.5px; color: var(--gray-500);">📍 ${b.city} · ${b.leadDays} days · ${b.submittedAt}</div>
+                    <strong>L${i + 1} · ${escapeHtml(b.bidder)}</strong>
+                    <div style="font-size: 11.5px; color: var(--gray-500);">📍 ${escapeHtml(b.city)} · ${b.leadDays} days · ${escapeHtml(b.submittedAt)}</div>
                 </div>
                 <div style="text-align: right;">
                     <div style="font-weight: 700; color: var(--gray-900);">${formatINR(b.amount)}</div>
-                    <div style="font-size: 11px; color: var(--gray-500);">${formatINRUnit(b.amount, order.quantity)}/${order.unit}</div>
+                    <div style="font-size: 11px; color: var(--gray-500);">${formatINRUnit(b.amount, order.quantity)}/${escapeHtml(order.unit)}</div>
                 </div>
             </div>
         `).join('');
@@ -1133,7 +1144,7 @@ function saveStoredBids(bidsMap) {
 
         setMyBid(order.id, {
             orderId: order.id,
-            bidderName: session.companyName,
+            bidderState: session.state,
             amount,
             leadDays,
             paymentTerms,
