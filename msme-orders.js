@@ -498,26 +498,35 @@ function saveStoredBids(bidsMap) {
 
     // Combined bid ladder for an order (sorted ascending by amount -> index 0 is L1)
     function getOrderBidLadder(order) {
-        const myBids = getMyBidsMap();
-        const myBid = myBids[order.id];
+        const allStoredBids = getStoredBids();
         const ladder = order.competingBids.map(b => ({
             ...b,
             isMe: false
         }));
-        if (myBid) {
+
+        Object.entries(allStoredBids).forEach(([msmeId, ordersMap]) => {
+            const bid = ordersMap && ordersMap[order.id];
+            if (!bid) return;
+            const isMe = msmeId === session.id;
             ladder.push({
-                bidder: `${session.companyName} (You)`,
-                city: myBid.dispatchFrom || session.city,
-                amount: myBid.amount,
-                leadDays: myBid.leadDays,
-                submittedAt: myBid.submittedAtLabel || 'Just now',
-                paymentTerms: myBid.paymentTerms,
-                notes: myBid.notes,
-                isMe: true
+                bidder: isMe ? `${session.companyName} (You)` : (bid.bidderName || 'Registered MSME'),
+                city: bid.dispatchFrom || (isMe ? session.city : 'India'),
+                amount: bid.amount,
+                leadDays: bid.leadDays,
+                submittedAt: bid.submittedAtLabel || 'Just now',
+                paymentTerms: bid.paymentTerms,
+                notes: bid.notes,
+                isMe
             });
-        }
+        });
+
         ladder.sort((a, b) => a.amount - b.amount || a.leadDays - b.leadDays);
         return ladder;
+    }
+
+    function getLowestCompetingBid(order) {
+        const competing = getOrderBidLadder(order).filter(b => !b.isMe);
+        return competing.reduce((min, b) => Math.min(min, b.amount), Infinity);
     }
 
     function getOrderL1(order) {
@@ -945,7 +954,7 @@ function saveStoredBids(bidsMap) {
 
         const existingMyBid = getMyBidsMap()[orderId];
         const ladder = getOrderBidLadder(order);
-        const lowestCompeting = order.competingBids.reduce((min, b) => Math.min(min, b.amount), Infinity);
+        const lowestCompeting = getLowestCompetingBid(order);
 
         // Header
         document.getElementById('modalBadgesRow').innerHTML = `
@@ -1025,7 +1034,7 @@ function saveStoredBids(bidsMap) {
             return;
         }
 
-        const lowestCompeting = order.competingBids.reduce((min, b) => Math.min(min, b.amount), Infinity);
+        const lowestCompeting = getLowestCompetingBid(order);
         const pctVsTarget = (((order.targetBudget - total) / order.targetBudget) * 100).toFixed(1);
 
         if (total < lowestCompeting) {
@@ -1071,6 +1080,7 @@ function saveStoredBids(bidsMap) {
 
         setMyBid(order.id, {
             orderId: order.id,
+            bidderName: session.companyName,
             amount,
             leadDays,
             paymentTerms,
