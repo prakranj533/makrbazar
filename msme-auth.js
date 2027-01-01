@@ -61,12 +61,11 @@ function saveRegisteredUsers(users) {
     localStorage.setItem(MSME_USERS_KEY, JSON.stringify(users));
 }
 
-function hashPasswordSync(password) {
-    // Lightweight deterministic hash for client-side demo credential verification
-    let h1 = 0xdeadbeef ^ password.length;
-    let h2 = 0x41c6ce57 ^ password.length;
-    for (let i = 0; i < password.length; i++) {
-        const ch = password.charCodeAt(i);
+function stableSlugHash(input) {
+    let h1 = 0xdeadbeef ^ input.length;
+    let h2 = 0x41c6ce57 ^ input.length;
+    for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
         h1 = Math.imul(h1 ^ ch, 2654435761);
         h2 = Math.imul(h2 ^ ch, 1597334677);
     }
@@ -75,9 +74,76 @@ function hashPasswordSync(password) {
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
+function bytesToHex(bytes) {
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function hexToBytes(hex) {
+    const out = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < out.length; i++) {
+        out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    }
+    return out;
+}
+
+async function createPasswordVerifier(password) {
+    const salt = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(salt);
+    } else {
+        for (let i = 0; i < salt.length; i++) salt[i] = Math.floor(Math.random() * 256);
+    }
+    const saltHex = bytesToHex(salt);
+
+    if (window.crypto && window.crypto.subtle) {
+        const enc = new TextEncoder();
+        const keyMaterial = await window.crypto.subtle.importKey(
+            'raw',
+            enc.encode(password),
+            'PBKDF2',
+            false,
+            ['deriveBits']
+        );
+        const derived = await window.crypto.subtle.deriveBits(
+            { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+            keyMaterial,
+            256
+        );
+        return `pbkdf2$${saltHex}$${bytesToHex(new Uint8Array(derived))}`;
+    }
+
+    return `salted$${saltHex}$${stableSlugHash(saltHex + ':' + password)}`;
+}
+
+async function verifyPassword(password, storedVerifier) {
+    if (!storedVerifier) return true;
+    const parts = storedVerifier.split('$');
+    if (parts.length === 3 && parts[0] === 'pbkdf2' && window.crypto && window.crypto.subtle) {
+        const salt = hexToBytes(parts[1]);
+        const enc = new TextEncoder();
+        const keyMaterial = await window.crypto.subtle.importKey(
+            'raw',
+            enc.encode(password),
+            'PBKDF2',
+            false,
+            ['deriveBits']
+        );
+        const derived = await window.crypto.subtle.deriveBits(
+            { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+            keyMaterial,
+            256
+        );
+        return bytesToHex(new Uint8Array(derived)) === parts[2];
+    }
+    if (parts.length === 3 && parts[0] === 'salted') {
+        return stableSlugHash(parts[1] + ':' + password) === parts[2];
+    }
+    return false;
+}
+
 function stableCustomAccountId(identifier) {
     const slug = identifier.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
-    return `msme-custom-${slug}-${hashPasswordSync(identifier.toLowerCase())}`;
+    return `msme-custom-${slug}-${stableSlugHash(identifier.toLowerCase())}`;
 }
 
 function getAllMsmeAccounts() {
@@ -185,7 +251,7 @@ function clearMsmeSession() {
     });
 
     // Sign In submit
-    signInForm.addEventListener('submit', (e) => {
+    signInForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideAlert();
 
@@ -219,9 +285,12 @@ function clearMsmeSession() {
         );
 
         if (matched) {
-            if (loginMode === 'password' && matched.passwordHash && matched.passwordHash !== hashPasswordSync(password)) {
-                showAlert('Incorrect password for this registered MSME account.');
-                return;
+            if (loginMode === 'password' && matched.passwordHash) {
+                const valid = await verifyPassword(password, matched.passwordHash);
+                if (!valid) {
+                    showAlert('Incorrect password for this registered MSME account.');
+                    return;
+                }
             }
         } else {
             const nameGuess = identifier.includes('@')
@@ -230,7 +299,7 @@ function clearMsmeSession() {
             matched = {
                 id: stableCustomAccountId(identifier),
                 companyName: nameGuess,
-                udyamNo: identifier.toUpperCase().startsWith('UDYAM') ? identifier.toUpperCase() : `UDYAM-MH-26-${hashPasswordSync(identifier).slice(0, 7).toUpperCase()}`,
+                udyamNo: identifier.toUpperCase().startsWith('UDYAM') ? identifier.toUpperCase() : `UDYAM-MH-26-${stableSlugHash(identifier).slice(0, 7).toUpperCase()}`,
                 gstin: identifier.length === 15 ? identifier.toUpperCase() : 'Pending Verification',
                 tier: 'Small',
                 state: 'Maharashtra',
@@ -240,7 +309,8 @@ function clearMsmeSession() {
                 mobile: /^\d{10}$/.test(identifier) ? identifier : undefined,
                 capabilities: ['CNC Machining', 'Sheet Metal'],
                 certifications: ['ISO 9001:2015'],
-                passwordHash: loginMode === 'password' ? hashPasswordSync(password) : undefined
+                isQuickAccount: true,
+                passwordHash: loginMode === 'password' ? await createPasswordVerifier(password) : undefined
             };
             const users = getRegisteredUsers();
             users.push(matched);
@@ -266,7 +336,7 @@ function clearMsmeSession() {
 
     // Register MSME submit
     const registerForm = document.getElementById('msmeRegisterForm');
-    registerForm.addEventListener('submit', (e) => {
+    registerForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideAlert();
 
@@ -285,18 +355,23 @@ function clearMsmeSession() {
             return;
         }
 
-        const existing = getAllMsmeAccounts().find(acc =>
+        const matchingAccounts = getAllMsmeAccounts().filter(acc =>
             acc.udyamNo.toLowerCase() === udyamNo.toLowerCase() ||
             acc.email.toLowerCase() === email.toLowerCase() ||
             (gstin && acc.gstin && acc.gstin !== 'Pending Verification' && acc.gstin.toLowerCase() === gstin.toLowerCase())
         );
-        if (existing) {
+
+        const blockingExisting = matchingAccounts.find(acc => !acc.isQuickAccount);
+        if (blockingExisting) {
             showAlert('An MSME account with this Udyam No., Email, or GSTIN is already registered. Please sign in instead.');
             return;
         }
 
+        const quickAccount = matchingAccounts.find(acc => acc.isQuickAccount);
+        const passwordHash = await createPasswordVerifier(password);
+
         const newAccount = {
-            id: 'msme-' + Date.now(),
+            id: quickAccount ? quickAccount.id : ('msme-' + Date.now()),
             companyName,
             udyamNo,
             gstin: gstin || 'Pending Verification',
@@ -305,13 +380,20 @@ function clearMsmeSession() {
             city,
             hub: city,
             email,
-            passwordHash: hashPasswordSync(password),
+            passwordHash,
+            isQuickAccount: false,
             capabilities,
             certifications: ['Udyam Verified']
         };
 
         const users = getRegisteredUsers();
-        users.push(newAccount);
+        if (quickAccount) {
+            const idx = users.findIndex(u => u.id === quickAccount.id);
+            if (idx !== -1) users[idx] = newAccount;
+            else users.push(newAccount);
+        } else {
+            users.push(newAccount);
+        }
         saveRegisteredUsers(users);
         setMsmeSession(newAccount);
 
