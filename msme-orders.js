@@ -400,13 +400,31 @@ function formatCroresLakhs(amount) {
     return '₹' + (amount / 100000).toFixed(1) + ' L';
 }
 
-function formatTimeLeft(hours) {
-    if (hours < 24) {
-        const mins = (hours * 17) % 55 + 5;
-        return `${hours}h ${mins}m left`;
+const PORTAL_BOOT_MS = Date.now();
+SEED_ORDERS.forEach(order => {
+    order.expiresAt = PORTAL_BOOT_MS + order.hoursLeft * 60 * 60 * 1000;
+});
+
+function getOrderRemainingMs(order) {
+    return Math.max(0, order.expiresAt - Date.now());
+}
+
+function isOrderClosed(order) {
+    return getOrderRemainingMs(order) <= 0;
+}
+
+function formatTimeLeft(order) {
+    const ms = getOrderRemainingMs(order);
+    if (ms <= 0) return 'Closed';
+    const totalMins = Math.ceil(ms / 60000);
+    if (totalMins < 60) return `${totalMins}m left`;
+    const totalHours = Math.floor(totalMins / 60);
+    if (totalHours < 24) {
+        const mins = totalMins % 60;
+        return `${totalHours}h ${mins}m left`;
     }
-    const d = Math.floor(hours / 24);
-    const h = hours % 24;
+    const d = Math.floor(totalHours / 24);
+    const h = totalHours % 24;
     return `${d}d ${h}h left`;
 }
 
@@ -687,7 +705,9 @@ function saveStoredBids(bidsMap) {
         const myRank = getMyRank(order);
         const myBid = getMyBidsMap()[order.id];
         const isLocal = order.state === session.state;
-        const isUrgent = order.hoursLeft < 16;
+        const closed = isOrderClosed(order);
+        const remainingHours = getOrderRemainingMs(order) / 3600000;
+        const isUrgent = !closed && remainingHours < 16;
 
         let cardClass = 'order-card';
         if (myRank === 1) cardClass += ' is-leading';
@@ -719,7 +739,7 @@ function saveStoredBids(bidsMap) {
                         <h3 class="order-title">${order.title}</h3>
                         <div class="order-buyer">Buyer: <strong>${order.buyer}</strong></div>
                     </div>
-                    <span class="countdown-pill ${isUrgent ? 'urgent' : ''}">${formatTimeLeft(order.hoursLeft)}</span>
+                    <span class="countdown-pill ${isUrgent || closed ? 'urgent' : ''}">${formatTimeLeft(order)}</span>
                 </div>
 
                 <div class="order-place-box">
@@ -761,8 +781,8 @@ function saveStoredBids(bidsMap) {
                             <div style="font-size: 14px; font-weight: 700; color: var(--gray-800);">${ladder.length} MSME${ladder.length === 1 ? '' : 's'}</div>
                         </div>
                     </div>
-                    <button type="button" class="btn ${myBid ? 'btn-outline' : 'btn-primary'} open-bid-btn" data-order-id="${order.id}">
-                        ${myBid ? 'Revise Bid' : 'View & Place Bid →'}
+                    <button type="button" class="btn ${closed ? 'btn-outline' : (myBid ? 'btn-outline' : 'btn-primary')} open-bid-btn" data-order-id="${order.id}">
+                        ${closed ? 'View Closed Auction' : (myBid ? 'Revise Bid' : 'View & Place Bid →')}
                     </button>
                 </div>
             </article>
@@ -885,7 +905,7 @@ function saveStoredBids(bidsMap) {
                             <span class="badge ${rank === 1 ? 'badge-green' : 'badge-amber'}">
                                 ${rank === 1 ? 'L1 Leading Bid' : `Rank L${rank} · Outbid by ${formatINR(diffFromL1)}`}
                             </span>
-                            <span class="countdown-pill">${formatTimeLeft(order.hoursLeft)}</span>
+                            <span class="countdown-pill ${isOrderClosed(order) ? 'urgent' : ''}">${formatTimeLeft(order)}</span>
                         </div>
                         <div style="font-size: 16px; font-weight: 700; color: var(--gray-900);">${order.title}</div>
                         <div style="font-size: 12.5px; color: var(--gray-500); margin-top: 3px;">
@@ -923,6 +943,11 @@ function saveStoredBids(bidsMap) {
         container.querySelectorAll('.quick-withdraw-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const oid = btn.dataset.orderId;
+                const ord = SEED_ORDERS.find(o => o.id === oid);
+                if (ord && isOrderClosed(ord)) {
+                    showToast(`Auction ${oid} has closed; bids can no longer be withdrawn.`);
+                    return;
+                }
                 removeMyBid(oid);
                 showToast(`Withdrew your bid on ${oid}.`);
                 renderAll();
@@ -961,7 +986,7 @@ function saveStoredBids(bidsMap) {
             <span class="rfq-code">${order.id}</span>
             <span class="badge badge-blue">${order.orderType}</span>
             <span class="badge badge-slate">${order.category}</span>
-            <span class="countdown-pill ${order.hoursLeft < 16 ? 'urgent' : ''}">${formatTimeLeft(order.hoursLeft)}</span>
+            <span class="countdown-pill ${isOrderClosed(order) || getOrderRemainingMs(order) < 16 * 3600000 ? 'urgent' : ''}">${formatTimeLeft(order)}</span>
         `;
         document.getElementById('modalOrderTitle').textContent = order.title;
         document.getElementById('modalOrderBuyer').textContent = `Verified Buyer: ${order.buyer}`;
@@ -998,10 +1023,15 @@ function saveStoredBids(bidsMap) {
         `).join('');
 
         // Form pre-fill
+        const closed = isOrderClosed(order);
         document.getElementById('bidUnitLabel').textContent = order.unit;
-        document.getElementById('bidFormHeading').textContent = existingMyBid ? 'Revise Your Active Bid' : 'Place Your Competitive Bid';
-        document.getElementById('submitBidBtn').textContent = existingMyBid ? 'Update Bid' : 'Submit Competitive Bid';
-        withdrawBidBtn.style.display = existingMyBid ? 'inline-flex' : 'none';
+        document.getElementById('bidFormHeading').textContent = closed
+            ? 'Auction Closed'
+            : (existingMyBid ? 'Revise Your Active Bid' : 'Place Your Competitive Bid');
+        const submitBtn = document.getElementById('submitBidBtn');
+        submitBtn.textContent = closed ? 'Bidding Closed' : (existingMyBid ? 'Update Bid' : 'Submit Competitive Bid');
+        submitBtn.disabled = closed;
+        withdrawBidBtn.style.display = (!closed && existingMyBid) ? 'inline-flex' : 'none';
 
         const suggestedTotal = existingMyBid
             ? existingMyBid.amount
@@ -1070,6 +1100,13 @@ function saveStoredBids(bidsMap) {
         const order = SEED_ORDERS.find(o => o.id === activeModalOrderId);
         if (!order) return;
 
+        if (isOrderClosed(order)) {
+            showToast(`Auction ${order.id} has closed and no longer accepts bids.`);
+            closeBidModal();
+            renderAll();
+            return;
+        }
+
         const amount = Math.round(parseFloat(bidTotalAmountEl.value));
         const leadDays = parseInt(bidLeadTimeEl.value, 10);
         const paymentTerms = bidPaymentTermsEl.value;
@@ -1103,6 +1140,13 @@ function saveStoredBids(bidsMap) {
     withdrawBidBtn.addEventListener('click', () => {
         if (!activeModalOrderId) return;
         const oid = activeModalOrderId;
+        const order = SEED_ORDERS.find(o => o.id === oid);
+        if (order && isOrderClosed(order)) {
+            showToast(`Auction ${oid} has closed; bids can no longer be withdrawn.`);
+            closeBidModal();
+            renderAll();
+            return;
+        }
         removeMyBid(oid);
         closeBidModal();
         renderAll();
@@ -1244,4 +1288,7 @@ function saveStoredBids(bidsMap) {
     // Initial boot
     refreshCityDropdown();
     renderAll();
+    setInterval(() => {
+        if (!modalBackdrop.classList.contains('open')) renderAll();
+    }, 60000);
 })();
