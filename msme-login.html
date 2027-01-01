@@ -119,7 +119,8 @@
                     <form id="msmeSignInForm">
                         <div class="form-group">
                             <label class="form-label" for="loginIdentifier">Udyam Registration No., GSTIN, Email, or Mobile</label>
-                            <input type="text" id="loginIdentifier" class="form-input" placeholder="e.g. UDYAM-MH-26-0048291 or ganesh@precisionworks.in" required>
+                            <input type="text" id="loginIdentifier" class="form-input" value="UDYAM-MH-26-0048291" placeholder="e.g. UDYAM-MH-26-0048291 or ganesh@precisionworks.in" required>
+                            <div class="form-hint">Dummy MSME login pre-filled: <strong>UDYAM-MH-26-0048291</strong> (or <strong>ganesh@precisionworks.in</strong>) · Password: <strong>demo1234</strong> · OTP: <strong>123456</strong></div>
                         </div>
 
                         <div class="form-group" id="passwordGroup">
@@ -170,8 +171,13 @@
 
                 <!-- REGISTER MSME FORM -->
                 <div id="panelRegister" style="display: none;">
-                    <h2 class="auth-card-title">Register Your MSME Unit</h2>
-                    <p class="auth-card-subtitle">Start bidding on verified place-wise manufacturing orders in minutes.</p>
+                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                        <div>
+                            <h2 class="auth-card-title">Register Your MSME Unit</h2>
+                            <p class="auth-card-subtitle">Start bidding on verified place-wise manufacturing orders in minutes.</p>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" id="fillDummyRegisterBtn">Fill Dummy MSME</button>
+                    </div>
 
                     <form id="msmeRegisterForm">
                         <div class="form-group">

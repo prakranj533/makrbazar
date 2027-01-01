@@ -314,6 +314,23 @@ function clearMsmeSession() {
         });
     });
 
+    // Fill Dummy MSME Registration helper
+    const fillDummyRegisterBtn = document.getElementById('fillDummyRegisterBtn');
+    if (fillDummyRegisterBtn) {
+        fillDummyRegisterBtn.addEventListener('click', () => {
+            const rand = Math.floor(10000 + Math.random() * 89999);
+            document.getElementById('regCompany').value = `Deccan Precision MSME #${rand}`;
+            document.getElementById('regUdyam').value = `UDYAM-MH-26-00${rand}`;
+            document.getElementById('regTier').value = 'Small';
+            document.getElementById('regState').value = 'Maharashtra';
+            document.getElementById('regCity').value = 'Pune / Chakan MIDC';
+            document.getElementById('regEmail').value = `msme${rand}@makrbazar-demo.in`;
+            document.getElementById('regGstin').value = `27AABCD${rand}M1Z5`;
+            document.getElementById('regPassword').value = 'demo1234';
+            showAlert(`Filled dummy MSME registration (UDYAM-MH-26-00${rand} · Password: demo1234). Click "Create MSME Account" to continue.`, 'success');
+        });
+    }
+
     // Register MSME submit
     const registerForm = document.getElementById('msmeRegisterForm');
     registerForm.addEventListener('submit', async (e) => {
