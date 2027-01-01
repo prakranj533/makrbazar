@@ -393,6 +393,16 @@ function formatINR(amount) {
     return '₹' + Math.round(amount).toLocaleString('en-IN');
 }
 
+function computeUnitPriceValue(total, quantity) {
+    const raw = total / quantity;
+    return Number(raw.toFixed(4));
+}
+
+function formatINRUnit(total, quantity) {
+    const unit = computeUnitPriceValue(total, quantity);
+    return '₹' + unit.toLocaleString('en-IN', { maximumFractionDigits: 4 });
+}
+
 function formatCroresLakhs(amount) {
     if (amount >= 10000000) {
         return '₹' + (amount / 10000000).toFixed(2) + ' Cr';
@@ -916,7 +926,7 @@ function saveStoredBids(bidsMap) {
                     <div>
                         <div class="spec-label">Your Bid</div>
                         <div style="font-size: 16px; font-weight: 700; color: var(--primary);">${formatINR(bid.amount)}</div>
-                        <div style="font-size: 11.5px; color: var(--gray-500);">${formatINR(bid.amount / order.quantity)} / ${order.unit}</div>
+                        <div style="font-size: 11.5px; color: var(--gray-500);">${formatINRUnit(bid.amount, order.quantity)} / ${order.unit}</div>
                     </div>
 
                     <div>
@@ -1017,7 +1027,7 @@ function saveStoredBids(bidsMap) {
                 </div>
                 <div style="text-align: right;">
                     <div style="font-weight: 700; color: var(--gray-900);">${formatINR(b.amount)}</div>
-                    <div style="font-size: 11px; color: var(--gray-500);">${formatINR(b.amount / order.quantity)}/${order.unit}</div>
+                    <div style="font-size: 11px; color: var(--gray-500);">${formatINRUnit(b.amount, order.quantity)}/${order.unit}</div>
                 </div>
             </div>
         `).join('');
@@ -1038,8 +1048,9 @@ function saveStoredBids(bidsMap) {
             : Math.round((Math.min(lowestCompeting, order.targetBudget) * 0.98) / 1000) * 1000;
 
         bidTotalAmountEl.value = suggestedTotal;
-        bidUnitPriceEl.value = (suggestedTotal / order.quantity).toFixed(2);
-        bidLeadTimeEl.value = existingMyBid ? existingMyBid.leadDays : Math.max(5, order.maxLeadDays - 3);
+        bidUnitPriceEl.value = computeUnitPriceValue(suggestedTotal, order.quantity);
+        bidLeadTimeEl.max = order.maxLeadDays;
+        bidLeadTimeEl.value = existingMyBid ? Math.min(existingMyBid.leadDays, order.maxLeadDays) : Math.max(1, Math.min(order.maxLeadDays, order.maxLeadDays - 3));
         bidPaymentTermsEl.value = existingMyBid ? existingMyBid.paymentTerms : '30% Advance, 70% on QC';
         bidDispatchFromEl.value = existingMyBid ? existingMyBid.dispatchFrom : `${session.hub || session.city}, ${session.city}, ${session.state}`;
         bidNotesEl.value = existingMyBid ? (existingMyBid.notes || '') : '';
@@ -1091,7 +1102,7 @@ function saveStoredBids(bidsMap) {
         const order = SEED_ORDERS.find(o => o.id === activeModalOrderId);
         if (!order) return;
         const total = parseFloat(bidTotalAmountEl.value) || 0;
-        bidUnitPriceEl.value = (total / order.quantity).toFixed(2);
+        bidUnitPriceEl.value = computeUnitPriceValue(total, order.quantity);
         updateLiveBidFeedback(order);
     });
 
@@ -1114,6 +1125,11 @@ function saveStoredBids(bidsMap) {
         const notes = bidNotesEl.value.trim();
 
         if (!amount || amount <= 0) return;
+        if (!leadDays || leadDays < 1 || leadDays > order.maxLeadDays) {
+            bidLiveFeedbackEl.className = 'bid-feedback-box competitive';
+            bidLiveFeedbackEl.textContent = `Delivery lead time must be between 1 and ${order.maxLeadDays} days for this RFQ.`;
+            return;
+        }
 
         setMyBid(order.id, {
             orderId: order.id,
