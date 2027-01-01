@@ -430,9 +430,12 @@ function initOrderDeadlines() {
         stored = {};
     }
     const now = Date.now();
+    const allExpired = SEED_ORDERS.every(
+        order => typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id]) && stored[order.id] <= now
+    );
     let changed = false;
     SEED_ORDERS.forEach(order => {
-        if (typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id])) {
+        if (!allExpired && typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id])) {
             order.expiresAt = stored[order.id];
         } else {
             order.expiresAt = now + order.hoursLeft * 60 * 60 * 1000;
