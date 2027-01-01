@@ -115,9 +115,12 @@ function clearMsmeSession() {
         authAlert.className = 'auth-alert';
     }
 
+    const ALLOWED_REDIRECTS = new Set(['msme-orders.html', 'index.html', 'suppliers.html', 'ondc.html']);
+
     function redirectToPortal() {
         const params = new URLSearchParams(window.location.search);
-        const next = params.get('redirect') || 'msme-orders.html';
+        const requested = (params.get('redirect') || '').trim();
+        const next = ALLOWED_REDIRECTS.has(requested) ? requested : 'msme-orders.html';
         window.location.href = next;
     }
 
