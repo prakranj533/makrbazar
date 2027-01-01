@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSME Login & Registration - Makrbazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="msme.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <svg width="180" height="40" viewBox="0 0 180 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                        <text x="48" y="27" font-family="Inter" font-weight="700" font-size="20" fill="#1E293B">Makrbazar</text>
+                    </svg>
+                </a>
+
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="suppliers.html" class="nav-link">Suppliers</a>
+                    <a href="ondc.html" class="nav-link">ONDC Network</a>
+                    <a href="msme-orders.html" class="nav-link">MSME Order Board</a>
+                </div>
+
+                <div class="nav-actions">
+                    <a href="msme-login.html" class="btn btn-ghost">MSME Sign In</a>
+                    <a href="index.html#rfq" class="btn btn-primary">Post Buyer RFQ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="msme-auth-page">
+        <div class="auth-container">
+            <!-- Left Value Panel -->
+            <section class="auth-hero-panel">
+                <div class="auth-pill">
+                    <span class="dot"></span>
+                    MSME Manufacturer Portal · Udyam &amp; ONDC Ready
+                </div>
+                <h1>Win Verified B2B Orders <span>Across India's Industrial Hubs</span></h1>
+                <p class="auth-hero-lead">
+                    Sign in as a registered MSME to discover active manufacturing RFQs place-wise—from Pune &amp; Surat to Tiruppur, Rajkot, Bengaluru, and Noida—and place competitive reverse bids directly with verified enterprise &amp; ONDC buyers.
+                </p>
+
+                <div class="auth-metrics">
+                    <div class="auth-metric-card">
+                        <div class="auth-metric-value">₹42.8 Cr</div>
+                        <div class="auth-metric-label">Live Open Orders</div>
+                    </div>
+                    <div class="auth-metric-card">
+                        <div class="auth-metric-value">14 Hubs</div>
+                        <div class="auth-metric-label">Industrial Clusters</div>
+                    </div>
+                    <div class="auth-metric-card">
+                        <div class="auth-metric-value">48 hrs</div>
+                        <div class="auth-metric-label">Avg. Award Cycle</div>
+                    </div>
+                </div>
+
+                <ul class="auth-benefits">
+                    <li>
+                        <span class="auth-benefit-icon">✓</span>
+                        <div><strong>Place-Wise Order Discovery:</strong> Filter RFQs by state, city, and MIDC/GIDC industrial cluster to save freight costs and serve nearby buyers faster.</div>
+                    </li>
+                    <li>
+                        <span class="auth-benefit-icon">✓</span>
+                        <div><strong>Transparent Live Reverse Bidding:</strong> View current L1 lowest bid, competing bid counts, and revise your quote before the auction closes.</div>
+                    </li>
+                    <li>
+                        <span class="auth-benefit-icon">✓</span>
+                        <div><strong>Udyam-Verified MSME Trust:</strong> Stand out to OEMs, PSUs, and ONDC buyer apps with your Udyam Registration, GSTIN, and ZED/ISO certifications.</div>
+                    </li>
+                </ul>
+
+                <div class="cluster-preview-strip">
+                    <div class="cluster-preview-title">Active Order Clusters Right Now</div>
+                    <div class="cluster-tags">
+                        <span class="cluster-tag">Pune / Chakan</span>
+                        <span class="cluster-tag">Tiruppur</span>
+                        <span class="cluster-tag">Surat</span>
+                        <span class="cluster-tag">Rajkot</span>
+                        <span class="cluster-tag">Bengaluru / Peenya</span>
+                        <span class="cluster-tag">Noida / Faridabad</span>
+                        <span class="cluster-tag">Coimbatore</span>
+                        <span class="cluster-tag">Ludhiana</span>
+                        <span class="cluster-tag">Hyderabad</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Auth Card -->
+            <section class="auth-card">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" id="tabSignIn" data-tab="signin">MSME Sign In</button>
+                    <button type="button" class="auth-tab" id="tabRegister" data-tab="register">Register MSME</button>
+                </div>
+
+                <div id="authAlert" class="auth-alert" role="alert"></div>
+
+                <!-- SIGN IN FORM -->
+                <div id="panelSignIn">
+                    <h2 class="auth-card-title">Welcome back, Manufacturer</h2>
+                    <p class="auth-card-subtitle">Access live place-wise RFQs and manage your active bids.</p>
+
+                    <div class="login-mode-switch">
+                        <button type="button" class="mode-pill active" id="modePasswordBtn">Password Login</button>
+                        <button type="button" class="mode-pill" id="modeOtpBtn">Mobile / Udyam OTP</button>
+                    </div>
+
+                    <form id="msmeSignInForm">
+                        <div class="form-group">
+                            <label class="form-label" for="loginIdentifier">Udyam Registration No., GSTIN, Email, or Mobile</label>
+                            <input type="text" id="loginIdentifier" class="form-input" value="UDYAM-MH-26-0048291" placeholder="e.g. UDYAM-MH-26-0048291 or ganesh@precisionworks.in" required>
+                            <div class="form-hint">Dummy MSME login pre-filled: <strong>UDYAM-MH-26-0048291</strong> (or <strong>ganesh@precisionworks.in</strong>) · Password: <strong>demo1234</strong> · OTP: <strong>123456</strong></div>
+                        </div>
+
+                        <div class="form-group" id="passwordGroup">
+                            <label class="form-label" for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" value="demo1234">
+                            <div class="form-hint">For demo accounts, any password or OTP <strong>123456</strong> works.</div>
+                        </div>
+
+                        <div class="form-group" id="otpGroup" style="display: none;">
+                            <label class="form-label" for="loginOtp">One-Time Password (OTP)</label>
+                            <div class="otp-row">
+                                <input type="text" id="loginOtp" class="form-input" placeholder="6-digit OTP (use 123456)" maxlength="6">
+                                <button type="button" class="btn btn-outline" id="sendOtpBtn">Send OTP</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In to Order Marketplace →</button>
+                    </form>
+
+                    <div class="auth-divider">Or 1-Click Demo MSME Login</div>
+
+                    <div class="demo-accounts-grid" id="demoAccountsGrid">
+                        <button type="button" class="demo-account-btn" data-demo-id="msme-pune">
+                            <div>
+                                <div class="demo-account-name">Shree Ganesh Precision Works</div>
+                                <div class="demo-account-meta">Pune, Maharashtra · CNC &amp; Sheet Metal · UDYAM-MH-26-0048291</div>
+                            </div>
+                            <span class="demo-account-badge">Small MSME</span>
+                        </button>
+
+                        <button type="button" class="demo-account-btn" data-demo-id="msme-tiruppur">
+                            <div>
+                                <div class="demo-account-name">Kaveri Knitwear Exports</div>
+                                <div class="demo-account-meta">Tiruppur, Tamil Nadu · Garment &amp; Textile · UDYAM-TN-32-0091420</div>
+                            </div>
+                            <span class="demo-account-badge">Small MSME</span>
+                        </button>
+
+                        <button type="button" class="demo-account-btn" data-demo-id="msme-rajkot">
+                            <div>
+                                <div class="demo-account-name">Saurashtra Casting &amp; Forging</div>
+                                <div class="demo-account-meta">Rajkot, Gujarat · Casting, Forging &amp; Heavy Fab · UDYAM-GJ-20-0031845</div>
+                            </div>
+                            <span class="demo-account-badge">Medium MSME</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- REGISTER MSME FORM -->
+                <div id="panelRegister" style="display: none;">
+                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                        <div>
+                            <h2 class="auth-card-title">Register Your MSME Unit</h2>
+                            <p class="auth-card-subtitle">Start bidding on verified place-wise manufacturing orders in minutes.</p>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" id="fillDummyRegisterBtn">Fill Dummy MSME</button>
+                    </div>
+
+                    <form id="msmeRegisterForm">
+                        <div class="form-group">
+                            <label class="form-label" for="regCompany">MSME Enterprise / Factory Name</label>
+                            <input type="text" id="regCompany" class="form-input" placeholder="e.g. Bharat Auto Components Pvt Ltd" required>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="regUdyam">Udyam Registration No.</label>
+                                <input type="text" id="regUdyam" class="form-input" placeholder="UDYAM-MH-26-0012345" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="regTier">MSME Category</label>
+                                <select id="regTier" class="form-select" required>
+                                    <option value="Micro">Micro Enterprise</option>
+                                    <option value="Small" selected>Small Enterprise</option>
+                                    <option value="Medium">Medium Enterprise</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="regState">State</label>
+                                <select id="regState" class="form-select" required>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Delhi NCR / UP">Delhi NCR / UP</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Telangana">Telangana</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="regCity">City / Industrial Hub</label>
+                                <input type="text" id="regCity" class="form-input" placeholder="e.g. Pune / Chakan MIDC" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="regEmail">Work Email or Mobile</label>
+                                <input type="text" id="regEmail" class="form-input" placeholder="owner@factory.in" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="regGstin">GSTIN (Optional)</label>
+                                <input type="text" id="regGstin" class="form-input" placeholder="27AABCU9603R1ZM">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Primary Manufacturing Capabilities</label>
+                            <div class="capability-chips">
+                                <label class="cap-chip-label"><input type="checkbox" name="regCaps" value="CNC Machining" checked><span>CNC Machining</span></label>
+                                <label class="cap-chip-label"><input type="checkbox" name="regCaps" value="Sheet Metal"><span>Sheet Metal</span></label>
+                                <label class="cap-chip-label"><input type="checkbox" name="regCaps" value="Garment Manufacturing"><span>Garment</span></label>
+                                <label class="cap-chip-label"><input type="checkbox" name="regCaps" value="Textile Production"><span>Textile</span></label>
+                                <label class="cap-chip-label"><input type="checkbox" name="regCaps" value="PCB & Electronics"><span>PCB &amp; Electronics</span></label>
+                                <label class="cap-chip-label"><input type="checkbox" name="regCaps" value="Casting & Forging"><span>Casting &amp; Forging</span></label>
+                                <label class="cap-chip-label"><input type="checkbox" name="regCaps" value="Injection Molding"><span>Injection Molding</span></label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="regPassword">Create Password</label>
+                            <input type="password" id="regPassword" class="form-input" placeholder="Minimum 6 characters" minlength="6" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-lg">Create MSME Account &amp; Browse Orders →</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="msme-auth.js"></script>
+</body>
+</html>

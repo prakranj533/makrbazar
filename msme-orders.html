@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSME Place-Wise Orders & Live Bidding - Makrbazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="msme.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header portal-header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <svg width="180" height="40" viewBox="0 0 180 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                        <text x="48" y="27" font-family="Inter" font-weight="700" font-size="20" fill="#1E293B">Makrbazar</text>
+                    </svg>
+                </a>
+
+                <div class="nav-menu" id="navMenu">
+                    <a href="msme-orders.html" class="nav-link active">MSME Order Board</a>
+                    <a href="suppliers.html" class="nav-link">Suppliers</a>
+                    <a href="ondc.html" class="nav-link">ONDC Network</a>
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="msme-user-pill" id="msmeUserPill">
+                        <div class="msme-avatar" id="msmeAvatar">SG</div>
+                        <div class="msme-user-info">
+                            <div class="msme-user-name" id="headerCompanyName">Loading...</div>
+                            <div class="msme-user-loc" id="headerCompanyLoc">India</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="switchAccountBtn">Switch MSME</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Sign Out</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="portal-page">
+        <!-- Banner & KPIs -->
+        <section class="portal-banner">
+            <div class="container">
+                <div class="portal-banner-top">
+                    <div>
+                        <h1 id="portalWelcomeTitle">MSME Order Marketplace &amp; Bidding</h1>
+                        <div class="portal-banner-sub">
+                            <span class="udyam-badge" id="bannerUdyamBadge">✓ Udyam Verified</span>
+                            <span id="bannerProfileMeta">Find manufacturing orders place-wise and submit competitive bids.</span>
+                        </div>
+                    </div>
+
+                    <div class="portal-view-tabs" role="tablist">
+                        <button type="button" class="portal-tab-btn active" data-view="orders" id="viewOrdersTab">
+                            All Orders
+                            <span class="tab-count-badge" id="ordersCountBadge">0</span>
+                        </button>
+                        <button type="button" class="portal-tab-btn" data-view="places" id="viewPlacesTab">
+                            Place-Wise Hubs
+                        </button>
+                        <button type="button" class="portal-tab-btn" data-view="mybids" id="viewMyBidsTab">
+                            My Bids
+                            <span class="tab-count-badge" id="myBidsCountBadge">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Open Manufacturing Orders</div>
+                        <div class="kpi-value" id="kpiOpenOrders">0</div>
+                        <div class="kpi-sub">Across 7 states &amp; 14 industrial hubs</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Orders in Your State (<span id="kpiUserState">India</span>)</div>
+                        <div class="kpi-value" id="kpiLocalOrders">0</div>
+                        <div class="kpi-sub">Lower freight &amp; faster dispatch</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Your Active Bids</div>
+                        <div class="kpi-value" id="kpiMyBids">0</div>
+                        <div class="kpi-sub" id="kpiMyBidsSub">0 leading (L1)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Total Open Order Value</div>
+                        <div class="kpi-value" id="kpiTotalValue">₹0</div>
+                        <div class="kpi-sub">Verified Enterprise, ONDC &amp; Export RFQs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Place-Wise Explorer Strip -->
+        <section class="place-strip-section" id="placeStripSection">
+            <div class="container">
+                <div class="place-strip-header">
+                    <div class="place-strip-title">
+                        <span>Explore Orders Place-Wise (State &amp; Industrial Cluster)</span>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="nearFactoryBtn">
+                        Near My Factory
+                    </button>
+                </div>
+                <div class="place-cards-row" id="placeCardsRow"></div>
+            </div>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="portal-main">
+            <div class="container">
+                <!-- Filter Toolbar (shown on Orders & Place-Wise views) -->
+                <div class="filter-toolbar" id="filterToolbar">
+                    <div class="filter-toolbar-row">
+                        <input type="text" id="orderSearchInput" class="form-input" placeholder="Search RFQ ID, part name, buyer, city, MIDC/GIDC, or material...">
+                        <select id="stateFilter" class="form-select">
+                            <option value="all">All States</option>
+                        </select>
+                        <select id="cityFilter" class="form-select">
+                            <option value="all">All Cities / Hubs</option>
+                        </select>
+                        <select id="categoryFilter" class="form-select">
+                            <option value="all">All Capabilities</option>
+                            <option value="CNC Machining">CNC Machining</option>
+                            <option value="Sheet Metal">Sheet Metal</option>
+                            <option value="Garment Manufacturing">Garment Manufacturing</option>
+                            <option value="Textile Production">Textile Production</option>
+                            <option value="PCB & Electronics">PCB &amp; Electronics</option>
+                            <option value="Casting & Forging">Casting &amp; Forging</option>
+                            <option value="Injection Molding">Injection Molding</option>
+                            <option value="Industrial Packaging">Industrial Packaging</option>
+                        </select>
+                        <select id="sortFilter" class="form-select">
+                            <option value="closing">Sort: Closing Soon</option>
+                            <option value="value_desc">Sort: Highest Budget</option>
+                            <option value="bids_asc">Sort: Fewest Bids</option>
+                            <option value="l1_asc">Sort: Lowest L1 Bid</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-quick-row">
+                        <div class="quick-chip-group">
+                            <button type="button" class="filter-chip-btn active" data-type="all">All Order Types</button>
+                            <button type="button" class="filter-chip-btn" data-type="Enterprise RFQ">Enterprise RFQ</button>
+                            <button type="button" class="filter-chip-btn" data-type="ONDC Network">ONDC Network</button>
+                            <button type="button" class="filter-chip-btn" data-type="Export Order">Export Order</button>
+                            <button type="button" class="filter-chip-btn" data-type="PSU / Govt Tender">PSU / Govt Tender</button>
+                            <button type="button" class="filter-chip-btn" id="urgentOnlyBtn">Closing &lt; 24h</button>
+                            <button type="button" class="filter-chip-btn" id="matchedCapsBtn">Match My Capabilities</button>
+                        </div>
+
+                        <div class="results-meta">
+                            <span id="resultsCountText">Showing 0 orders</span>
+                            <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset Filters</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View 1: Orders Grid -->
+                <div id="ordersViewContainer">
+                    <div class="orders-grid" id="ordersGrid"></div>
+                </div>
+
+                <!-- View 2: Place-Wise Hub Groups -->
+                <div id="placesViewContainer" style="display: none;">
+                    <div class="hub-groups-container" id="hubGroupsContainer"></div>
+                </div>
+
+                <!-- View 3: My Bids -->
+                <div id="myBidsViewContainer" style="display: none;">
+                    <div class="my-bids-list" id="myBidsList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bidding Modal -->
+    <div class="modal-backdrop" id="bidModalBackdrop" aria-hidden="true">
+        <div class="bid-modal" role="dialog" aria-modal="true" aria-labelledby="modalOrderTitle">
+            <div class="bid-modal-header">
+                <div>
+                    <div class="order-rfq-row" id="modalBadgesRow"></div>
+                    <h2 id="modalOrderTitle" style="font-size: 20px;">Order Title</h2>
+                    <div id="modalOrderBuyer" style="font-size: 13px; color: var(--gray-500); margin-top: 2px;"></div>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">×</button>
+            </div>
+
+            <div class="bid-modal-body">
+                <!-- Left: Order Details & Live Bid Ladder -->
+                <div>
+                    <div class="detail-section">
+                        <h4>Place &amp; Logistics</h4>
+                        <div class="spec-detail-list" id="modalPlaceSpecs"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Technical Specifications</h4>
+                        <p id="modalOrderDesc" style="font-size: 13.5px; color: var(--gray-700); margin-bottom: 12px;"></p>
+                        <div class="spec-detail-list" id="modalTechSpecs"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Live Reverse-Auction Bid Ladder (Lowest = L1)</h4>
+                        <div class="bid-ladder" id="modalBidLadder"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Place / Revise Bid Form -->
+                <div>
+                    <div class="bid-form-panel">
+                        <h3 id="bidFormHeading" style="font-size: 17px; margin-bottom: 4px;">Place Your Competitive Bid</h3>
+                        <p style="font-size: 12.5px; color: var(--gray-500); margin-bottom: 14px;">
+                            Quotes are binding under Makrbazar Escrow &amp; ONDC B2B terms. You can revise your bid anytime before closing.
+                        </p>
+
+                        <div class="bid-feedback-box" id="bidLiveFeedback">
+                            Enter your quote to see your live rank against current L1.
+                        </div>
+
+                        <form id="placeBidForm">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="bidUnitPrice">Unit Price (₹ / <span id="bidUnitLabel">unit</span>)</label>
+                                    <input type="number" id="bidUnitPrice" class="form-input" step="any" min="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="bidTotalAmount">Total Bid Value (₹)</label>
+                                    <input type="number" id="bidTotalAmount" class="form-input" step="1" min="1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="bidLeadTime">Delivery Lead Time (Days)</label>
+                                    <input type="number" id="bidLeadTime" class="form-input" min="1" max="180" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="bidPaymentTerms">Payment Terms</label>
+                                    <select id="bidPaymentTerms" class="form-select">
+                                        <option value="30% Advance, 70% on QC">30% Advance, 70% on QC</option>
+                                        <option value="20% Advance, 80% on Dispatch">20% Advance, 80% on Dispatch</option>
+                                        <option value="100% Makrbazar Escrow">100% Makrbazar Escrow</option>
+                                        <option value="Net 30 (TReDS Eligible)">Net 30 (TReDS Eligible)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="bidDispatchFrom">Dispatch Factory Location</label>
+                                <input type="text" id="bidDispatchFrom" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="bidNotes">Technical / Capacity Remarks (Optional)</label>
+                                <textarea id="bidNotes" class="form-textarea" rows="3" placeholder="e.g. In-house 5-axis VMC available, first-article sample ready in 4 days..."></textarea>
+                            </div>
+
+                            <div class="form-group" style="display: flex; align-items: flex-start; gap: 8px;">
+                                <input type="checkbox" id="bidComplianceCheck" checked required style="margin-top: 3px;">
+                                <label for="bidComplianceCheck" style="font-size: 12.5px; color: var(--gray-600); cursor: pointer;">
+                                    I confirm active Udyam registration, production capacity, and quality inspection readiness for this order.
+                                </label>
+                            </div>
+
+                            <div style="display: flex; gap: 10px;">
+                                <button type="submit" class="btn btn-primary btn-full" id="submitBidBtn">Submit Bid</button>
+                                <button type="button" class="btn btn-danger-ghost" id="withdrawBidBtn" style="display: none;">Withdraw</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+    <script src="msme-auth.js"></script>
+    <script src="msme-orders.js"></script>
+</body>
+</html>
