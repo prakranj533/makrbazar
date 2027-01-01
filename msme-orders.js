@@ -419,10 +419,36 @@ function formatCroresLakhs(amount) {
     return '₹' + (amount / 100000).toFixed(1) + ' L';
 }
 
-const PORTAL_BOOT_MS = Date.now();
-SEED_ORDERS.forEach(order => {
-    order.expiresAt = PORTAL_BOOT_MS + order.hoursLeft * 60 * 60 * 1000;
-});
+const MSME_DEADLINES_STORAGE_KEY = 'makrbazar_order_deadlines_v1';
+
+function initOrderDeadlines() {
+    let stored = {};
+    try {
+        const raw = localStorage.getItem(MSME_DEADLINES_STORAGE_KEY);
+        if (raw) stored = JSON.parse(raw) || {};
+    } catch {
+        stored = {};
+    }
+    const now = Date.now();
+    let changed = false;
+    SEED_ORDERS.forEach(order => {
+        if (typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id])) {
+            order.expiresAt = stored[order.id];
+        } else {
+            order.expiresAt = now + order.hoursLeft * 60 * 60 * 1000;
+            stored[order.id] = order.expiresAt;
+            changed = true;
+        }
+    });
+    if (changed) {
+        try {
+            localStorage.setItem(MSME_DEADLINES_STORAGE_KEY, JSON.stringify(stored));
+        } catch {
+            // ignore storage quota errors
+        }
+    }
+}
+initOrderDeadlines();
 
 function getOrderRemainingMs(order) {
     return Math.max(0, order.expiresAt - Date.now());
@@ -694,7 +720,10 @@ function saveStoredBids(bidsMap) {
             if (filters.city !== 'all' && o.city !== filters.city) return false;
             if (filters.category !== 'all' && o.category !== filters.category) return false;
             if (filters.orderType !== 'all' && o.orderType !== filters.orderType) return false;
-            if (filters.urgentOnly && o.hoursLeft >= 24) return false;
+            if (filters.urgentOnly) {
+                const remMs = getOrderRemainingMs(o);
+                if (remMs <= 0 || remMs >= 24 * 60 * 60 * 1000) return false;
+            }
             if (filters.matchedCapsOnly && userCaps.length > 0 && !userCaps.includes(o.category)) return false;
 
             if (q) {
@@ -705,7 +734,13 @@ function saveStoredBids(bidsMap) {
         });
 
         list.sort((a, b) => {
-            if (filters.sort === 'closing') return a.hoursLeft - b.hoursLeft;
+            if (filters.sort === 'closing') {
+                const ra = getOrderRemainingMs(a);
+                const rb = getOrderRemainingMs(b);
+                if (ra === 0 && rb > 0) return 1;
+                if (rb === 0 && ra > 0) return -1;
+                return ra - rb;
+            }
             if (filters.sort === 'value_desc') return b.targetBudget - a.targetBudget;
             if (filters.sort === 'bids_asc') return getOrderBidLadder(a).length - getOrderBidLadder(b).length;
             if (filters.sort === 'l1_asc') {
