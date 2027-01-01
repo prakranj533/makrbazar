@@ -61,6 +61,25 @@ function saveRegisteredUsers(users) {
     localStorage.setItem(MSME_USERS_KEY, JSON.stringify(users));
 }
 
+function hashPasswordSync(password) {
+    // Lightweight deterministic hash for client-side demo credential verification
+    let h1 = 0xdeadbeef ^ password.length;
+    let h2 = 0x41c6ce57 ^ password.length;
+    for (let i = 0; i < password.length; i++) {
+        const ch = password.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
+function stableCustomAccountId(identifier) {
+    const slug = identifier.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
+    return `msme-custom-${slug}-${hashPasswordSync(identifier.toLowerCase())}`;
+}
+
 function getAllMsmeAccounts() {
     return [...DEMO_MSME_ACCOUNTS, ...getRegisteredUsers()];
 }
@@ -176,6 +195,7 @@ function clearMsmeSession() {
             return;
         }
 
+        let password = '';
         if (loginMode === 'otp') {
             const otp = document.getElementById('loginOtp').value.trim();
             if (otp !== '123456') {
@@ -183,7 +203,7 @@ function clearMsmeSession() {
                 return;
             }
         } else {
-            const password = document.getElementById('loginPassword').value;
+            password = document.getElementById('loginPassword').value;
             if (!password || password.length < 4) {
                 showAlert('Please enter a valid password (at least 4 characters).');
                 return;
@@ -193,29 +213,38 @@ function clearMsmeSession() {
         const accounts = getAllMsmeAccounts();
         let matched = accounts.find(acc =>
             acc.udyamNo.toLowerCase() === identifier ||
-            (acc.gstin && acc.gstin.toLowerCase() === identifier) ||
+            (acc.gstin && acc.gstin !== 'Pending Verification' && acc.gstin.toLowerCase() === identifier) ||
             acc.email.toLowerCase() === identifier ||
             (acc.mobile && acc.mobile === identifier)
         );
 
-        // Allow quick sign-in even if user types a custom Udyam/email
-        if (!matched) {
+        if (matched) {
+            if (loginMode === 'password' && matched.passwordHash && matched.passwordHash !== hashPasswordSync(password)) {
+                showAlert('Incorrect password for this registered MSME account.');
+                return;
+            }
+        } else {
             const nameGuess = identifier.includes('@')
                 ? identifier.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) + ' Industries'
                 : 'Verified MSME Unit';
             matched = {
-                id: 'msme-custom-' + Date.now(),
+                id: stableCustomAccountId(identifier),
                 companyName: nameGuess,
-                udyamNo: identifier.toUpperCase().startsWith('UDYAM') ? identifier.toUpperCase() : 'UDYAM-MH-26-0099104',
-                gstin: identifier.length === 15 ? identifier.toUpperCase() : '27AABCV9910K1Z1',
+                udyamNo: identifier.toUpperCase().startsWith('UDYAM') ? identifier.toUpperCase() : `UDYAM-MH-26-${hashPasswordSync(identifier).slice(0, 7).toUpperCase()}`,
+                gstin: identifier.length === 15 ? identifier.toUpperCase() : 'Pending Verification',
                 tier: 'Small',
                 state: 'Maharashtra',
                 city: 'Pune',
                 hub: 'Pimpri-Chinchwad MIDC',
-                email: identifier.includes('@') ? identifier : 'contact@msmeunit.in',
+                email: identifier.includes('@') ? identifier : `${identifier}@msmeunit.in`,
+                mobile: /^\d{10}$/.test(identifier) ? identifier : undefined,
                 capabilities: ['CNC Machining', 'Sheet Metal'],
-                certifications: ['ISO 9001:2015']
+                certifications: ['ISO 9001:2015'],
+                passwordHash: loginMode === 'password' ? hashPasswordSync(password) : undefined
             };
+            const users = getRegisteredUsers();
+            users.push(matched);
+            saveRegisteredUsers(users);
         }
 
         setMsmeSession(matched);
@@ -248,10 +277,21 @@ function clearMsmeSession() {
         const city = document.getElementById('regCity').value.trim();
         const email = document.getElementById('regEmail').value.trim();
         const gstin = document.getElementById('regGstin').value.trim().toUpperCase();
+        const password = document.getElementById('regPassword').value;
         const capabilities = Array.from(document.querySelectorAll('input[name="regCaps"]:checked')).map(el => el.value);
 
         if (capabilities.length === 0) {
             showAlert('Select at least one manufacturing capability.');
+            return;
+        }
+
+        const existing = getAllMsmeAccounts().find(acc =>
+            acc.udyamNo.toLowerCase() === udyamNo.toLowerCase() ||
+            acc.email.toLowerCase() === email.toLowerCase() ||
+            (gstin && acc.gstin && acc.gstin !== 'Pending Verification' && acc.gstin.toLowerCase() === gstin.toLowerCase())
+        );
+        if (existing) {
+            showAlert('An MSME account with this Udyam No., Email, or GSTIN is already registered. Please sign in instead.');
             return;
         }
 
@@ -265,6 +305,7 @@ function clearMsmeSession() {
             city,
             hub: city,
             email,
+            passwordHash: hashPasswordSync(password),
             capabilities,
             certifications: ['Udyam Verified']
         };
