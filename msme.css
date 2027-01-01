@@ -1304,6 +1304,24 @@
     }
 }
 
+@media (max-width: 768px) {
+    .portal-header .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .portal-header .msme-user-pill {
+        padding: 3px;
+    }
+    .portal-header .msme-user-info {
+        display: none;
+    }
+    .portal-header .btn-sm {
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+}
+
 @media (max-width: 640px) {
     .auth-hero-panel,
     .auth-card {
