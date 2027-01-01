@@ -284,37 +284,17 @@ function clearMsmeSession() {
             (acc.mobile && acc.mobile === identifier)
         );
 
-        if (matched) {
-            if (loginMode === 'password' && matched.passwordHash) {
-                const valid = await verifyPassword(password, matched.passwordHash);
-                if (!valid) {
-                    showAlert('Incorrect password for this registered MSME account.');
-                    return;
-                }
+        if (!matched) {
+            showAlert('No MSME account found for that identifier. Use a 1-click Demo MSME below or switch to the Register MSME tab.');
+            return;
+        }
+
+        if (loginMode === 'password' && matched.passwordHash) {
+            const valid = await verifyPassword(password, matched.passwordHash);
+            if (!valid) {
+                showAlert('Incorrect password for this registered MSME account.');
+                return;
             }
-        } else {
-            const nameGuess = identifier.includes('@')
-                ? identifier.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) + ' Industries'
-                : 'Verified MSME Unit';
-            matched = {
-                id: stableCustomAccountId(identifier),
-                companyName: nameGuess,
-                udyamNo: identifier.toUpperCase().startsWith('UDYAM') ? identifier.toUpperCase() : `UDYAM-MH-26-${stableSlugHash(identifier).slice(0, 7).toUpperCase()}`,
-                gstin: identifier.length === 15 ? identifier.toUpperCase() : 'Pending Verification',
-                tier: 'Small',
-                state: 'Maharashtra',
-                city: 'Pune',
-                hub: 'Pimpri-Chinchwad MIDC',
-                email: identifier.includes('@') ? identifier : `${identifier}@msmeunit.in`,
-                mobile: /^\d{10}$/.test(identifier) ? identifier : undefined,
-                capabilities: ['CNC Machining', 'Sheet Metal'],
-                certifications: ['ISO 9001:2015'],
-                isQuickAccount: true,
-                passwordHash: loginMode === 'password' ? await createPasswordVerifier(password) : undefined
-            };
-            const users = getRegisteredUsers();
-            users.push(matched);
-            saveRegisteredUsers(users);
         }
 
         setMsmeSession(matched);
@@ -355,23 +335,21 @@ function clearMsmeSession() {
             return;
         }
 
-        const matchingAccounts = getAllMsmeAccounts().filter(acc =>
+        const existing = getAllMsmeAccounts().find(acc =>
             acc.udyamNo.toLowerCase() === udyamNo.toLowerCase() ||
             acc.email.toLowerCase() === email.toLowerCase() ||
             (gstin && acc.gstin && acc.gstin !== 'Pending Verification' && acc.gstin.toLowerCase() === gstin.toLowerCase())
         );
 
-        const blockingExisting = matchingAccounts.find(acc => !acc.isQuickAccount);
-        if (blockingExisting) {
+        if (existing) {
             showAlert('An MSME account with this Udyam No., Email, or GSTIN is already registered. Please sign in instead.');
             return;
         }
 
-        const quickAccount = matchingAccounts.find(acc => acc.isQuickAccount);
         const passwordHash = await createPasswordVerifier(password);
 
         const newAccount = {
-            id: quickAccount ? quickAccount.id : ('msme-' + Date.now()),
+            id: 'msme-' + Date.now(),
             companyName,
             udyamNo,
             gstin: gstin || 'Pending Verification',
@@ -381,19 +359,12 @@ function clearMsmeSession() {
             hub: city,
             email,
             passwordHash,
-            isQuickAccount: false,
             capabilities,
             certifications: ['Udyam Verified']
         };
 
         const users = getRegisteredUsers();
-        if (quickAccount) {
-            const idx = users.findIndex(u => u.id === quickAccount.id);
-            if (idx !== -1) users[idx] = newAccount;
-            else users.push(newAccount);
-        } else {
-            users.push(newAccount);
-        }
+        users.push(newAccount);
         saveRegisteredUsers(users);
         setMsmeSession(newAccount);
 
