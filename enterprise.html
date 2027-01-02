@@ -264,14 +264,54 @@
     <script src="script.js"></script>
     <script>
         (function () {
+            const INQUIRY_STORAGE_KEY = 'makrbazar_enterprise_inquiries_v1';
             const form = document.getElementById('enterpriseForm');
             const feedback = document.getElementById('enterpriseFeedback');
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const name = document.getElementById('entName').value.trim();
+                const email = document.getElementById('entEmail').value.trim();
                 const company = document.getElementById('entCompany').value.trim();
+                const spend = document.getElementById('entSpend').value;
+                const category = document.getElementById('entCategory').value.trim();
                 const refId = 'ENT-' + Math.floor(100000 + Math.random() * 899999);
-                feedback.textContent = `Thank you, ${name}. Your enterprise consultation request for ${company} is logged (${refId}). Our procurement desk will respond within 24 hours.`;
+
+                const inquiry = {
+                    refId,
+                    name,
+                    email,
+                    company,
+                    spend,
+                    category,
+                    createdAt: new Date().toISOString()
+                };
+
+                try {
+                    const existing = JSON.parse(localStorage.getItem(INQUIRY_STORAGE_KEY) || '[]');
+                    existing.unshift(inquiry);
+                    localStorage.setItem(INQUIRY_STORAGE_KEY, JSON.stringify(existing.slice(0, 20)));
+                } catch {
+                    // ignore storage quota errors
+                }
+
+                const subject = encodeURIComponent(`Enterprise Consultation (${refId}) - ${company}`);
+                const body = encodeURIComponent(
+                    `Reference ID: ${refId}\nName: ${name}\nWork Email: ${email}\nCompany: ${company}\nAnnual Volume: ${spend}\n\nSourcing Requirements:\n${category}`
+                );
+                const mailtoHref = `mailto:enterprise@makrbazar.com?subject=${subject}&body=${body}`;
+
+                feedback.textContent = '';
+                const msg = document.createElement('span');
+                msg.textContent = `Draft saved locally (${refId}) for ${company}. To dispatch directly to our enterprise desk, `;
+                const link = document.createElement('a');
+                link.href = mailtoHref;
+                link.textContent = 'send via email now';
+                link.style.color = '#166534';
+                link.style.fontWeight = '700';
+                link.style.textDecoration = 'underline';
+                feedback.appendChild(msg);
+                feedback.appendChild(link);
+                feedback.appendChild(document.createTextNode('.'));
                 feedback.classList.add('visible');
                 form.reset();
             });
