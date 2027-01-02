@@ -405,6 +405,7 @@ const SEED_ORDERS = [
         certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
         maxLeadDays: 60,
         hoursLeft: 288,
+        closingDate: '2027-01-14T13:00:00+05:30',
         sourcePortal: 'GeM · CSIR-NAL',
         sourceUrl: 'https://nal.res.in/en/tenders',
         description: 'Official GeM tender (NAL/PUR/APMF/162/26) for fabrication, precision machining, and dimensional certification of a Central Fuselage Assembly Jig Structure for CSIR-NAL Bengaluru. Bid closes 14-01-2027.',
@@ -430,6 +431,7 @@ const SEED_ORDERS = [
         certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
         maxLeadDays: 45,
         hoursLeft: 286,
+        closingDate: '2027-01-14T11:00:00+05:30',
         sourcePortal: 'GeM · CSIR-NAL',
         sourceUrl: 'https://nal.res.in/en/tenders',
         description: 'Official GeM tender (NAL/PUR/ACD/221/26) for CNC machining and sheet-forming of aerospace flap nose ribs, nose skins, and metallic clip tooling for CSIR-NAL. Bid closes 14-01-2027.',
@@ -455,6 +457,7 @@ const SEED_ORDERS = [
         certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
         maxLeadDays: 30,
         hoursLeft: 120,
+        closingDate: '2027-01-07T11:00:00+05:30',
         sourcePortal: 'GeM · CSIR-NAL',
         sourceUrl: 'https://nal.res.in/en/tenders',
         description: 'Official GeM tender (NAL/PUR/ALD/231/26) for PCB fabrication, SMT assembly, firmware integration, and environmental burn-in of Smart Heater Controller Boards. Bid closes 07-01-2027.',
@@ -480,6 +483,7 @@ const SEED_ORDERS = [
         certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
         maxLeadDays: 50,
         hoursLeft: 286,
+        closingDate: '2027-01-14T11:00:00+05:30',
         sourcePortal: 'GeM · CSIR-NAL',
         sourceUrl: 'https://nal.res.in/en/tenders',
         description: 'Official GeM tender (NAL/PUR/ACD/212/26) for manufacturing metal master tools and fiber-reinforced plastic moulds using resin infusion for Saras Mk-II nacelle panels. Bid closes 14-01-2027.',
@@ -505,6 +509,7 @@ const SEED_ORDERS = [
         certifications: ['ISO 9001:2015', 'BHEL MSE Registered'],
         maxLeadDays: 60,
         hoursLeft: 44,
+        closingDate: '2027-01-04T11:00:00+05:30',
         sourcePortal: 'BHEL e-Procurement (GePNIC)',
         sourceUrl: 'https://eprocurebhel.co.in/',
         description: 'Two-cover open subcontracting tender at BHEL HPEP Hyderabad for chord-length precision CNC machining of Stage 3 FR9E gas turbine nozzles and HP moving blades.',
@@ -530,6 +535,7 @@ const SEED_ORDERS = [
         certifications: ['ISO 9001:2015', 'BHEL Ancillary Class A'],
         maxLeadDays: 28,
         hoursLeft: 26,
+        closingDate: '2027-01-02T18:00:00+05:30',
         sourcePortal: 'BHEL e-Procurement (GePNIC)',
         sourceUrl: 'https://eprocurebhel.co.in/',
         description: 'Heavy-duty plano-milling and boring of Stator Sole Plate assemblies (~860 kg per unit) to BHEL drawing 22510228715 REV-00 for the Dibang Hydroelectric Project.',
@@ -651,12 +657,20 @@ function initOrderDeadlines() {
         stored = {};
     }
     const now = Date.now();
-    const allExpired = SEED_ORDERS.every(
+    const dynamicOrders = SEED_ORDERS.filter(o => !o.closingDate);
+    const allDynamicExpired = dynamicOrders.length > 0 && dynamicOrders.every(
         order => typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id]) && stored[order.id] <= now
     );
     let changed = false;
     SEED_ORDERS.forEach(order => {
-        if (!allExpired && typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id])) {
+        if (order.closingDate) {
+            const fixedTs = Date.parse(order.closingDate);
+            if (Number.isFinite(fixedTs)) {
+                order.expiresAt = fixedTs;
+                return;
+            }
+        }
+        if (!allDynamicExpired && typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id])) {
             order.expiresAt = stored[order.id];
         } else {
             order.expiresAt = now + order.hoursLeft * 60 * 60 * 1000;
