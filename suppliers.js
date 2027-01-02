@@ -316,6 +316,108 @@ document.querySelectorAll('.supplier-actions .btn-primary').forEach(btn => {
     });
 });
 
+// View Profile modal for each supplier card
+function openSupplierProfileModal(card) {
+    const name = card.querySelector('.supplier-name')?.textContent?.trim() || 'Verified Supplier';
+    const location = card.querySelector('.supplier-location')?.textContent?.trim() || 'India';
+    const rating = card.querySelector('.rating-value')?.textContent?.trim() || '4.8';
+    const desc = card.querySelector('.supplier-desc')?.textContent?.trim() || '';
+    const tags = Array.from(card.querySelectorAll('.cap-tag')).map(el => el.textContent.trim());
+    const stats = Array.from(card.querySelectorAll('.supplier-stats .stat')).map(stat => ({
+        label: stat.querySelector('.stat-label')?.textContent?.trim() || '',
+        value: stat.querySelector('.stat-value')?.textContent?.trim() || ''
+    }));
+
+    let overlay = document.getElementById('supplierProfileOverlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'supplierProfileOverlay';
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;';
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) overlay.remove();
+        });
+        document.body.appendChild(overlay);
+    }
+
+    const modal = document.createElement('div');
+    modal.style.cssText = 'background:#fff;border-radius:16px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto;padding:28px;box-shadow:0 20px 25px -5px rgba(15,23,42,0.2);';
+
+    const header = document.createElement('div');
+    header.style.cssText = 'display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;';
+
+    const titleWrap = document.createElement('div');
+    const h2 = document.createElement('h2');
+    h2.textContent = name;
+    h2.style.cssText = 'font-size:22px;color:#0F172A;margin-bottom:4px;';
+    const locEl = document.createElement('p');
+    locEl.textContent = `${location} · Rating ${rating} ★ · Verified Makrbazar MSME`;
+    locEl.style.cssText = 'font-size:13px;color:#64748B;';
+    titleWrap.append(h2, locEl);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '×';
+    closeBtn.setAttribute('aria-label', 'Close profile');
+    closeBtn.style.cssText = 'background:#F1F5F9;border:none;border-radius:8px;width:32px;height:32px;font-size:20px;cursor:pointer;color:#334155;';
+    closeBtn.addEventListener('click', () => overlay.remove());
+
+    header.append(titleWrap, closeBtn);
+
+    const descEl = document.createElement('p');
+    descEl.textContent = desc;
+    descEl.style.cssText = 'font-size:14px;color:#475569;margin-bottom:16px;line-height:1.6;';
+
+    const tagsWrap = document.createElement('div');
+    tagsWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;';
+    tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.textContent = tag;
+        span.style.cssText = 'padding:4px 10px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-size:12px;font-weight:600;';
+        tagsWrap.appendChild(span);
+    });
+
+    const statsGrid = document.createElement('div');
+    statsGrid.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px;padding:14px;background:#F8FAFC;border-radius:12px;border:1px solid #E2E8F0;';
+    stats.forEach(s => {
+        const cell = document.createElement('div');
+        const val = document.createElement('div');
+        val.textContent = s.value;
+        val.style.cssText = 'font-size:16px;font-weight:700;color:#0F172A;';
+        const lbl = document.createElement('div');
+        lbl.textContent = s.label;
+        lbl.style.cssText = 'font-size:12px;color:#64748B;';
+        cell.append(val, lbl);
+        statsGrid.appendChild(cell);
+    });
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;';
+    const quoteBtn = document.createElement('a');
+    quoteBtn.href = 'index.html#rfq';
+    quoteBtn.className = 'btn btn-primary';
+    quoteBtn.textContent = 'Request Quote from Supplier';
+    quoteBtn.addEventListener('click', () => {
+        sessionStorage.setItem('selectedSupplier', name);
+    });
+    const dismissBtn = document.createElement('button');
+    dismissBtn.type = 'button';
+    dismissBtn.className = 'btn btn-ghost';
+    dismissBtn.textContent = 'Close';
+    dismissBtn.addEventListener('click', () => overlay.remove());
+    actions.append(dismissBtn, quoteBtn);
+
+    modal.append(header, descEl, tagsWrap, statsGrid, actions);
+    overlay.innerHTML = '';
+    overlay.appendChild(modal);
+}
+
+document.querySelectorAll('.view-profile-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const card = this.closest('.supplier-card');
+        if (card) openSupplierProfileModal(card);
+    });
+});
+
 // URL parameter handling for category filter
 function handleUrlParams() {
     const urlParams = new URLSearchParams(window.location.search);

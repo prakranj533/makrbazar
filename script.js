@@ -267,7 +267,7 @@ document.querySelectorAll('.nav-item.has-dropdown').forEach(item => {
     const dropdown = item.querySelector('.dropdown');
     
     button.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === ' ' || (e.key === 'Enter' && button.tagName !== 'A')) {
             e.preventDefault();
             const expanded = button.getAttribute('aria-expanded') === 'true';
             button.setAttribute('aria-expanded', !expanded);
