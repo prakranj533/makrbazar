@@ -259,12 +259,14 @@ function performSearch() {
     }
     
     supplierCards.forEach(card => {
-        const name = card.querySelector('.supplier-name').textContent.toLowerCase();
-        const location = card.querySelector('.supplier-location').textContent.toLowerCase();
-        const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent.toLowerCase());
+        const name = card.querySelector('.supplier-name')?.textContent?.toLowerCase() || '';
+        const location = card.querySelector('.supplier-location')?.textContent?.toLowerCase() || '';
+        const desc = card.querySelector('.supplier-desc')?.textContent?.toLowerCase() || '';
+        const tags = Array.from(card.querySelectorAll('.tag, .cert-badge')).map(t => t.textContent.toLowerCase());
         
         const matches = name.includes(query) || 
                        location.includes(query) || 
+                       desc.includes(query) ||
                        tags.some(tag => tag.includes(query));
         
         card.style.display = matches ? 'block' : 'none';
@@ -305,9 +307,15 @@ sortSelect.addEventListener('change', function() {
             const ratingB = parseFloat(b.querySelector('.rating-value').textContent);
             return ratingB - ratingA;
         } else if (sortValue === 'projects') {
-            const projectsA = parseInt(a.querySelectorAll('.stat-value')[3].textContent.replace(/[^0-9]/g, ''));
-            const projectsB = parseInt(b.querySelectorAll('.stat-value')[3].textContent.replace(/[^0-9]/g, ''));
-            return projectsB - projectsA;
+            const getProjectsCount = (card) => {
+                const projectStat = Array.from(card.querySelectorAll('.supplier-stats-row .stat')).find(
+                    stat => stat.querySelector('.stat-label')?.textContent?.trim().toLowerCase() === 'projects'
+                );
+                if (!projectStat) return -1;
+                const val = parseInt((projectStat.querySelector('.stat-value')?.textContent || '').replace(/[^0-9]/g, ''), 10);
+                return Number.isNaN(val) ? -1 : val;
+            };
+            return getProjectsCount(b) - getProjectsCount(a);
         }
         return 0;
     });
@@ -346,7 +354,8 @@ function openSupplierProfileModal(card) {
     const name = card.querySelector('.supplier-name')?.textContent?.trim() || 'Verified Supplier';
     const location = card.querySelector('.supplier-location')?.textContent?.trim() || 'India';
     const rating = card.querySelector('.rating-value')?.textContent?.trim() || '4.8';
-    const desc = card.querySelector('.supplier-desc')?.textContent?.trim() || '';
+    const desc = card.dataset.summary || card.querySelector('.supplier-desc')?.textContent?.trim() || '';
+    const website = card.dataset.website || '';
     const tags = Array.from(card.querySelectorAll('.supplier-tags .tag, .supplier-certifications .cert-badge')).map(el => el.textContent.trim());
     const stats = Array.from(card.querySelectorAll('.supplier-stats-row .stat')).map(stat => ({
         label: stat.querySelector('.stat-label')?.textContent?.trim() || '',
@@ -417,6 +426,15 @@ function openSupplierProfileModal(card) {
 
     const actions = document.createElement('div');
     actions.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;';
+    if (website && /^https?:\/\//i.test(website)) {
+        const siteLink = document.createElement('a');
+        siteLink.href = website;
+        siteLink.target = '_blank';
+        siteLink.rel = 'noopener noreferrer';
+        siteLink.className = 'btn btn-ghost';
+        siteLink.textContent = 'Official Website ↗';
+        actions.appendChild(siteLink);
+    }
     const quoteBtn = document.createElement('a');
     quoteBtn.href = 'index.html#rfq';
     quoteBtn.className = 'btn btn-primary';
