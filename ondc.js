@@ -71,6 +71,27 @@ if (ondcForm) {
 // Interactive ONDC Beckn v1.2 B2B Workbench
 const ONDC_CONFIG_KEY = 'makrbazar_ondc_config_v1';
 const ONDC_SYNCED_ORDERS_KEY = 'makrbazar_ondc_synced_orders_v1';
+const ONDC_LINKED_PROVIDERS_KEY = 'makrbazar_ondc_linked_providers_v1';
+const MSME_SESSION_KEY = 'makrbazar_msme_session';
+
+function getLinkedMsmeSession() {
+    try {
+        const raw = localStorage.getItem(MSME_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+    } catch {
+        return null;
+    }
+}
+
+function getLinkedOndcProviders() {
+    try {
+        const raw = localStorage.getItem(ONDC_LINKED_PROVIDERS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
 
 const ONDC_ENDPOINTS = {
     staging: {
@@ -123,18 +144,90 @@ function initOndcWorkbench() {
     const msgEl = document.getElementById('ondcWorkbenchMsg');
     if (!envEl || !outputEl) return;
 
-    // Restore saved config
+    // Restore saved config (and ensure city option exists if linked MSME is from another city)
     try {
         const saved = JSON.parse(localStorage.getItem(ONDC_CONFIG_KEY) || '{}');
         if (saved.env && ONDC_ENDPOINTS[saved.env]) envEl.value = saved.env;
         if (saved.domain) domainEl.value = saved.domain;
         if (saved.subscriberId) subEl.value = saved.subscriberId;
         if (saved.keyId) keyEl.value = saved.keyId;
-        if (saved.city) cityEl.value = saved.city;
+        if (saved.city) {
+            if (!Array.from(cityEl.options).some(opt => opt.value === saved.city)) {
+                const [sc, cName, sName] = saved.city.split('|');
+                const opt = document.createElement('option');
+                opt.value = saved.city;
+                opt.textContent = `${sc || 'std:080'} — ${cName || 'India'}, ${sName || 'India'}`;
+                cityEl.appendChild(opt);
+            }
+            cityEl.value = saved.city;
+        }
         if (saved.bppUri) bppEl.value = saved.bppUri;
         if (saved.proxyUrl) proxyEl.value = saved.proxyUrl;
     } catch {
         // ignore
+    }
+
+    // Render Linked MSME Banner + auto-prefill #ondcForm
+    const bannerEl = document.getElementById('ondcLinkedMsmeBanner');
+    const msmeSession = getLinkedMsmeSession();
+    if (bannerEl) {
+        bannerEl.innerHTML = '';
+        const left = document.createElement('div');
+        const right = document.createElement('div');
+        right.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';
+        if (msmeSession && msmeSession.companyName) {
+            const ondcInfo = msmeSession.ondc || {
+                providerId: 'MBZ-LINKED',
+                domain: domainEl.value,
+                stdCode: getCityParts().stdCode
+            };
+            bannerEl.style.background = '#F0FDF4';
+            bannerEl.style.borderColor = '#BBF7D0';
+
+            const title = document.createElement('div');
+            title.style.cssText = 'font-weight:700;color:#166534;font-size:15px;';
+            title.textContent = `● MSME Auto-Connected to ONDC: ${msmeSession.companyName}`;
+
+            const meta = document.createElement('div');
+            meta.style.cssText = 'font-size:13px;color:#15803D;margin-top:4px;';
+            meta.textContent = `Provider ID: ${ondcInfo.providerId} · Udyam: ${msmeSession.udyamNo || 'Verified'} · Domain: ${ondcInfo.domain} · City: ${ondcInfo.stdCode}`;
+
+            left.append(title, meta);
+
+            const ordersLink = document.createElement('a');
+            ordersLink.href = 'msme-orders.html';
+            ordersLink.className = 'btn btn-primary';
+            ordersLink.style.cssText = 'padding:8px 14px;font-size:13px;';
+            ordersLink.textContent = 'Open MSME Orders →';
+            right.appendChild(ordersLink);
+
+            // Prefill Seller Node registration form
+            if (ondcForm) {
+                const inputs = ondcForm.querySelectorAll('input');
+                if (inputs[0] && !inputs[0].value) inputs[0].value = msmeSession.companyName || '';
+                if (inputs[1] && !inputs[1].value && msmeSession.gstin && msmeSession.gstin !== 'Pending Verification') inputs[1].value = msmeSession.gstin;
+                if (inputs[2] && !inputs[2].value) inputs[2].value = msmeSession.udyamNo || '';
+                if (inputs[3] && !inputs[3].value) inputs[3].value = msmeSession.email || '';
+            }
+        } else {
+            const title = document.createElement('div');
+            title.style.cssText = 'font-weight:700;color:#1E3A8A;font-size:15px;';
+            title.textContent = 'Link Your MSME Account to Auto-Connect to ONDC';
+
+            const meta = document.createElement('div');
+            meta.style.cssText = 'font-size:13px;color:#1E40AF;margin-top:4px;';
+            meta.textContent = 'Sign in or register your MSME unit once — Makrbazar automatically assigns your ONDC Provider ID, STD code, and Beckn B2B catalog listing.';
+
+            left.append(title, meta);
+
+            const loginLink = document.createElement('a');
+            loginLink.href = 'msme-login.html?redirect=ondc.html';
+            loginLink.className = 'btn btn-primary';
+            loginLink.style.cssText = 'padding:8px 14px;font-size:13px;';
+            loginLink.textContent = 'Sign In / Link MSME →';
+            right.appendChild(loginLink);
+        }
+        bannerEl.append(left, right);
     }
 
     function saveConfig() {
@@ -194,7 +287,24 @@ function initOndcWorkbench() {
         const { stdCode } = getCityParts();
         const domain = domainEl.value;
         const reqCtx = lastSearchContext || buildSearchPayload().context;
-        const providers = (ONDC_MANUFACTURER_CATALOG[domain] || ONDC_MANUFACTURER_CATALOG['ONDC:B2B']).map(item => ({
+        const linkedMsmeProviders = getLinkedOndcProviders()
+            .filter(p => !p.domain || p.domain === domain)
+            .map(p => ({
+                id: p.providerId,
+                descriptor: {
+                    name: p.companyName,
+                    short_desc: `Linked MSME Seller (${p.udyamNo || 'Udyam Verified'}) — ${(p.capabilities || []).join(', ') || 'Custom Manufacturing'}`
+                },
+                locations: [{ id: p.providerId + '-LOC', city: { name: p.city || 'India', code: p.stdCode || stdCode }, state: { name: p.state || 'India' } }],
+                items: (p.capabilities && p.capabilities.length ? p.capabilities : ['Custom Manufacturing']).map((cap, idx) => ({
+                    id: `${p.providerId}-ITEM-${idx + 1}`,
+                    descriptor: { name: `${cap} — MSME B2B Production` },
+                    category_id: cap,
+                    quantity: { available: { count: '999' }, minimum: { count: '25' } }
+                }))
+            }));
+
+        const staticProviders = (ONDC_MANUFACTURER_CATALOG[domain] || ONDC_MANUFACTURER_CATALOG['ONDC:B2B']).map(item => ({
             id: item.id,
             descriptor: { name: item.name, short_desc: item.desc },
             locations: [{ id: item.id + '-LOC', city: { name: item.city }, state: { name: item.state } }],
@@ -206,6 +316,7 @@ function initOndcWorkbench() {
                 quantity: { available: { count: '999' }, minimum: { count: '50' } }
             }]
         }));
+        const providers = [...linkedMsmeProviders, ...staticProviders];
         return {
             context: {
                 domain: reqCtx.domain || domain,

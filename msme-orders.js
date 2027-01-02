@@ -763,6 +763,10 @@ function saveStoredBids(bidsMap) {
     document.getElementById('headerCompanyLoc').textContent = `${session.city}, ${session.state}`;
     document.getElementById('portalWelcomeTitle').textContent = `${session.companyName} — Order Marketplace`;
     document.getElementById('bannerUdyamBadge').textContent = `✓ ${session.udyamNo} (${session.tier} MSME)`;
+    const bannerOndcBadge = document.getElementById('bannerOndcBadge');
+    if (bannerOndcBadge && session.ondc && session.ondc.linked) {
+        bannerOndcBadge.textContent = `● ONDC Connected · ${session.ondc.providerId} · ${session.ondc.domain} (${session.ondc.stdCode}) ↗`;
+    }
     document.getElementById('bannerProfileMeta').textContent = `${session.hub || session.city}, ${session.state} · Capabilities: ${(session.capabilities || []).join(', ')}`;
     document.getElementById('kpiUserState').textContent = session.state;
     document.getElementById('nearFactoryBtn').textContent = `Near My Factory (${session.state})`;
