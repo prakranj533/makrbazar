@@ -259,12 +259,14 @@ function performSearch() {
     }
     
     supplierCards.forEach(card => {
-        const name = card.querySelector('.supplier-name').textContent.toLowerCase();
-        const location = card.querySelector('.supplier-location').textContent.toLowerCase();
-        const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent.toLowerCase());
+        const name = card.querySelector('.supplier-name')?.textContent?.toLowerCase() || '';
+        const location = card.querySelector('.supplier-location')?.textContent?.toLowerCase() || '';
+        const desc = card.querySelector('.supplier-desc')?.textContent?.toLowerCase() || '';
+        const tags = Array.from(card.querySelectorAll('.tag, .cert-badge')).map(t => t.textContent.toLowerCase());
         
         const matches = name.includes(query) || 
                        location.includes(query) || 
+                       desc.includes(query) ||
                        tags.some(tag => tag.includes(query));
         
         card.style.display = matches ? 'block' : 'none';
