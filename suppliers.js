@@ -322,8 +322,8 @@ function openSupplierProfileModal(card) {
     const location = card.querySelector('.supplier-location')?.textContent?.trim() || 'India';
     const rating = card.querySelector('.rating-value')?.textContent?.trim() || '4.8';
     const desc = card.querySelector('.supplier-desc')?.textContent?.trim() || '';
-    const tags = Array.from(card.querySelectorAll('.cap-tag')).map(el => el.textContent.trim());
-    const stats = Array.from(card.querySelectorAll('.supplier-stats .stat')).map(stat => ({
+    const tags = Array.from(card.querySelectorAll('.supplier-tags .tag, .supplier-certifications .cert-badge')).map(el => el.textContent.trim());
+    const stats = Array.from(card.querySelectorAll('.supplier-stats-row .stat')).map(stat => ({
         label: stat.querySelector('.stat-label')?.textContent?.trim() || '',
         value: stat.querySelector('.stat-value')?.textContent?.trim() || ''
     }));
