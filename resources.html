@@ -340,7 +340,7 @@
 
                 const base = (qty * unitCost + setup) * urgency;
                 const freight = base * freightRate;
-                const preTax = (base + freight) * (1 + margin);
+                const preTax = (base + freight) / (1 - margin);
                 const gst = preTax * (gstRate / 100);
                 const unitPrice = preTax / qty;
                 const l1Low = preTax * 0.95;
