@@ -158,25 +158,29 @@ function initOndcWorkbench() {
         return { stdCode, city, state };
     }
 
+    let lastSearchContext = null;
+
     function buildSearchPayload() {
         const { stdCode } = getCityParts();
         const now = new Date().toISOString();
         const txnId = 'txn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
         const msgId = 'msg-' + Date.now().toString(36);
+        const context = {
+            domain: domainEl.value,
+            country: 'IND',
+            city: stdCode,
+            action: 'search',
+            core_version: '1.2.5',
+            bap_id: subEl.value.trim() || 'makrbazar.com',
+            bap_uri: bppEl.value.trim() || 'https://makrbazar.com/ondc/bap',
+            transaction_id: txnId,
+            message_id: msgId,
+            timestamp: now,
+            ttl: 'PT30S'
+        };
+        lastSearchContext = context;
         return {
-            context: {
-                domain: domainEl.value,
-                country: 'IND',
-                city: stdCode,
-                action: 'search',
-                core_version: '1.2.5',
-                bap_id: subEl.value.trim() || 'makrbazar.com',
-                bap_uri: bppEl.value.trim() || 'https://makrbazar.com/ondc/bap',
-                transaction_id: txnId,
-                message_id: msgId,
-                timestamp: now,
-                ttl: 'PT30S'
-            },
+            context,
             message: {
                 intent: {
                     fulfillment: { type: 'Delivery' },
@@ -189,6 +193,7 @@ function initOndcWorkbench() {
     function buildOnSearchCatalog() {
         const { stdCode } = getCityParts();
         const domain = domainEl.value;
+        const reqCtx = lastSearchContext || buildSearchPayload().context;
         const providers = (ONDC_MANUFACTURER_CATALOG[domain] || ONDC_MANUFACTURER_CATALOG['ONDC:B2B']).map(item => ({
             id: item.id,
             descriptor: { name: item.name, short_desc: item.desc },
@@ -203,15 +208,17 @@ function initOndcWorkbench() {
         }));
         return {
             context: {
-                domain,
+                domain: reqCtx.domain || domain,
                 country: 'IND',
-                city: stdCode,
+                city: reqCtx.city || stdCode,
                 action: 'on_search',
                 core_version: '1.2.5',
+                bap_id: reqCtx.bap_id,
+                bap_uri: reqCtx.bap_uri,
                 bpp_id: subEl.value.trim() || 'makrbazar.com',
                 bpp_uri: bppEl.value.trim() || 'https://makrbazar.com/ondc/bpp',
-                transaction_id: 'txn-' + Date.now().toString(36),
-                message_id: 'msg-' + Date.now().toString(36),
+                transaction_id: reqCtx.transaction_id,
+                message_id: reqCtx.message_id,
                 timestamp: new Date().toISOString()
             },
             message: {
