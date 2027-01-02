@@ -346,7 +346,8 @@ function openSupplierProfileModal(card) {
     const name = card.querySelector('.supplier-name')?.textContent?.trim() || 'Verified Supplier';
     const location = card.querySelector('.supplier-location')?.textContent?.trim() || 'India';
     const rating = card.querySelector('.rating-value')?.textContent?.trim() || '4.8';
-    const desc = card.querySelector('.supplier-desc')?.textContent?.trim() || '';
+    const desc = card.dataset.summary || card.querySelector('.supplier-desc')?.textContent?.trim() || '';
+    const website = card.dataset.website || '';
     const tags = Array.from(card.querySelectorAll('.supplier-tags .tag, .supplier-certifications .cert-badge')).map(el => el.textContent.trim());
     const stats = Array.from(card.querySelectorAll('.supplier-stats-row .stat')).map(stat => ({
         label: stat.querySelector('.stat-label')?.textContent?.trim() || '',
@@ -417,6 +418,15 @@ function openSupplierProfileModal(card) {
 
     const actions = document.createElement('div');
     actions.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;';
+    if (website && /^https?:\/\//i.test(website)) {
+        const siteLink = document.createElement('a');
+        siteLink.href = website;
+        siteLink.target = '_blank';
+        siteLink.rel = 'noopener noreferrer';
+        siteLink.className = 'btn btn-ghost';
+        siteLink.textContent = 'Official Website ↗';
+        actions.appendChild(siteLink);
+    }
     const quoteBtn = document.createElement('a');
     quoteBtn.href = 'index.html#rfq';
     quoteBtn.className = 'btn btn-primary';
