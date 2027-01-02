@@ -763,6 +763,10 @@ function saveStoredBids(bidsMap) {
     document.getElementById('headerCompanyLoc').textContent = `${session.city}, ${session.state}`;
     document.getElementById('portalWelcomeTitle').textContent = `${session.companyName} — Order Marketplace`;
     document.getElementById('bannerUdyamBadge').textContent = `✓ ${session.udyamNo} (${session.tier} MSME)`;
+    const bannerOndcBadge = document.getElementById('bannerOndcBadge');
+    if (bannerOndcBadge && session.ondc && session.ondc.linked) {
+        bannerOndcBadge.textContent = `● ONDC Connected · ${session.ondc.providerId} · ${session.ondc.domain} (${session.ondc.stdCode}) ↗`;
+    }
     document.getElementById('bannerProfileMeta').textContent = `${session.hub || session.city}, ${session.state} · Capabilities: ${(session.capabilities || []).join(', ')}`;
     document.getElementById('kpiUserState').textContent = session.state;
     document.getElementById('nearFactoryBtn').textContent = `Near My Factory (${session.state})`;
@@ -905,12 +909,12 @@ function saveStoredBids(bidsMap) {
         ];
 
         container.innerHTML = cards.map(c => `
-            <button type="button" class="place-pill-card ${filters.state === c.state ? 'active' : ''}" data-state="${c.state}">
+            <button type="button" class="place-pill-card ${filters.state === c.state ? 'active' : ''}" data-state="${escapeHtml(c.state)}">
                 <div class="place-pill-name">
-                    <span>${c.label}${c.state === session.state ? ' ★' : ''}</span>
+                    <span>${escapeHtml(c.label)}${c.state === session.state ? ' ★' : ''}</span>
                     <span class="place-pill-count">${c.count}</span>
                 </div>
-                <div class="place-pill-hubs">${c.hubs}</div>
+                <div class="place-pill-hubs">${escapeHtml(c.hubs)}</div>
                 <div class="place-pill-value">${formatCroresLakhs(c.value)} open</div>
             </button>
         `).join('');

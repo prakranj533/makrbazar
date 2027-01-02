@@ -150,18 +150,113 @@ function getAllMsmeAccounts() {
     return [...DEMO_MSME_ACCOUNTS, ...getRegisteredUsers()];
 }
 
+const ONDC_LINKED_PROVIDERS_KEY = 'makrbazar_ondc_linked_providers_v1';
+const ONDC_WORKBENCH_CONFIG_KEY = 'makrbazar_ondc_config_v1';
+
+const CITY_STD_CODE_MAP = {
+    bengaluru: 'std:080',
+    bangalore: 'std:080',
+    pune: 'std:020',
+    chennai: 'std:044',
+    tiruppur: 'std:0421',
+    rajkot: 'std:0281',
+    'new delhi': 'std:011',
+    delhi: 'std:011',
+    noida: 'std:011',
+    gurugram: 'std:011',
+    hyderabad: 'std:040',
+    mumbai: 'std:022',
+    ahmedabad: 'std:079',
+    coimbatore: 'std:0422',
+    surat: 'std:0261',
+    ludhiana: 'std:0161',
+    aurangabad: 'std:0240',
+    bhopal: 'std:0755',
+    nashik: 'std:0253'
+};
+
+function resolveOndcDomainForMsme(capabilities) {
+    const joined = (Array.isArray(capabilities) ? capabilities : []).join(' ').toLowerCase();
+    if (/garment|textile|knitwear|apparel|fabric/.test(joined)) return 'ONDC:RET12';
+    if (/pcb|electronic|smt|iot/.test(joined)) return 'ONDC:RET14';
+    return 'ONDC:B2B';
+}
+
+function resolveStdCodeForCity(city, state) {
+    const cityText = (city || '').trim().toLowerCase();
+    if (CITY_STD_CODE_MAP[cityText]) return CITY_STD_CODE_MAP[cityText];
+    const matchedKey = Object.keys(CITY_STD_CODE_MAP).find(key => cityText.includes(key));
+    if (matchedKey) return CITY_STD_CODE_MAP[matchedKey];
+    const stateText = (state || '').trim().toLowerCase();
+    if (stateText.includes('maharashtra')) return 'std:020';
+    if (stateText.includes('tamil nadu')) return 'std:044';
+    if (stateText.includes('gujarat')) return 'std:079';
+    if (stateText.includes('telangana')) return 'std:040';
+    if (stateText.includes('delhi') || stateText.includes('ncr')) return 'std:011';
+    if (stateText.includes('madhya pradesh')) return 'std:0755';
+    return 'std:080';
+}
+
+function linkMsmeToOndc(account) {
+    if (!account) return null;
+    const stdCode = resolveStdCodeForCity(account.city, account.state);
+    const domain = resolveOndcDomainForMsme(account.capabilities);
+    const providerId = `MBZ-${stableSlugHash((account.udyamNo || account.id || account.companyName || 'msme').toLowerCase()).toUpperCase()}`;
+
+    const ondcProfile = {
+        linked: true,
+        subscriberId: 'makrbazar.com',
+        bppUri: 'https://makrbazar.com/ondc/bpp',
+        providerId,
+        domain,
+        stdCode,
+        city: account.city || 'Bengaluru',
+        state: account.state || 'Karnataka',
+        companyName: account.companyName || 'Linked MSME',
+        udyamNo: account.udyamNo || '',
+        gstin: account.gstin || '',
+        capabilities: Array.isArray(account.capabilities) ? account.capabilities : [],
+        linkedAt: new Date().toISOString()
+    };
+
+    try {
+        const providers = JSON.parse(localStorage.getItem(ONDC_LINKED_PROVIDERS_KEY) || '[]');
+        const next = [ondcProfile, ...providers.filter(p => p && p.providerId !== providerId)];
+        localStorage.setItem(ONDC_LINKED_PROVIDERS_KEY, JSON.stringify(next));
+
+        const existingCfg = JSON.parse(localStorage.getItem(ONDC_WORKBENCH_CONFIG_KEY) || '{}');
+        localStorage.setItem(ONDC_WORKBENCH_CONFIG_KEY, JSON.stringify({
+            ...existingCfg,
+            domain,
+            city: `${stdCode}|${ondcProfile.city}|${ondcProfile.state}`
+        }));
+    } catch {
+        // ignore storage errors
+    }
+
+    return ondcProfile;
+}
+
 function getMsmeSession() {
     try {
         const raw = localStorage.getItem(MSME_SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && !parsed.ondc) {
+            parsed.ondc = linkMsmeToOndc(parsed);
+            localStorage.setItem(MSME_SESSION_KEY, JSON.stringify(parsed));
+        }
+        return parsed;
     } catch {
         return null;
     }
 }
 
 function setMsmeSession(account) {
+    const ondc = linkMsmeToOndc(account);
     const session = {
         ...account,
+        ondc,
         loggedInAt: new Date().toISOString()
     };
     localStorage.setItem(MSME_SESSION_KEY, JSON.stringify(session));
