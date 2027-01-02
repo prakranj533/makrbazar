@@ -297,16 +297,36 @@ document.querySelectorAll('.nav-item.has-dropdown').forEach(item => {
 const mobileStyles = document.createElement('style');
 mobileStyles.textContent = `
     @media (max-width: 768px) {
+        .header {
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .header .nav {
+            flex-wrap: wrap;
+            height: auto;
+            min-height: 72px;
+            padding: 12px 0;
+        }
+
+        .header .logo {
+            order: 1;
+        }
+
+        .header .mobile-toggle {
+            order: 2;
+        }
+
         .nav-menu.active {
             display: flex;
             flex-direction: column;
-            position: absolute;
-            top: 72px;
-            left: 0;
-            right: 0;
+            order: 3;
+            width: 100%;
+            position: static;
             background: white;
-            padding: 24px;
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            padding: 16px 0 8px;
+            margin-top: 12px;
+            border-top: 1px solid #E2E8F0;
             gap: 8px;
         }
         
@@ -342,13 +362,14 @@ mobileStyles.textContent = `
         .nav-menu.active ~ .nav-actions {
             display: flex;
             flex-direction: column;
-            position: absolute;
-            top: auto;
-            bottom: -100px;
-            left: 0;
-            right: 0;
+            align-items: stretch;
+            order: 4;
+            width: 100%;
+            position: static;
             background: white;
-            padding: 24px;
+            padding: 12px 0 4px;
+            border-top: 1px solid #E2E8F0;
+            gap: 8px;
         }
     }
 `;
