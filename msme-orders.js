@@ -1316,13 +1316,34 @@ function saveStoredBids(bidsMap) {
 
         // Form pre-fill
         const closed = isOrderClosed(order);
+        const isExternalGovTender = order.orderType === 'PSU / Govt Tender' && order.sourceUrl && /^https?:\/\//i.test(order.sourceUrl);
         document.getElementById('bidUnitLabel').textContent = order.unit;
         document.getElementById('bidFormHeading').textContent = closed
             ? 'Auction Closed'
-            : (existingMyBid ? 'Revise Your Active Bid' : 'Place Your Competitive Bid');
+            : (isExternalGovTender
+                ? 'Prepare Local Bid Estimate (Official Filing on Govt Portal)'
+                : (existingMyBid ? 'Revise Your Active Bid' : 'Place Your Competitive Bid'));
         const submitBtn = document.getElementById('submitBidBtn');
-        submitBtn.textContent = closed ? 'Bidding Closed' : (existingMyBid ? 'Update Bid' : 'Submit Competitive Bid');
+        submitBtn.textContent = closed
+            ? 'Bidding Closed'
+            : (isExternalGovTender
+                ? (existingMyBid ? 'Update Local Draft' : 'Save Local Bid Draft')
+                : (existingMyBid ? 'Update Bid' : 'Submit Competitive Bid'));
         submitBtn.disabled = closed;
+
+        let govNotice = document.getElementById('govTenderBidNotice');
+        if (isExternalGovTender) {
+            if (!govNotice) {
+                govNotice = document.createElement('div');
+                govNotice.id = 'govTenderBidNotice';
+                govNotice.style.cssText = 'margin:10px 0 14px;padding:12px 14px;background:#FEF3C7;border:1px solid #F59E0B;border-radius:10px;font-size:13px;color:#92400E;line-height:1.5;';
+                document.getElementById('bidFormHeading').after(govNotice);
+            }
+            govNotice.innerHTML = `<strong>Official Government Tender:</strong> Bids saved here are local pricing drafts on Makrbazar and are <strong>not transmitted</strong> to the procurement authority. Submit your official bid on <a href="${escapeHtml(order.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;font-weight:600;text-decoration:underline;">${escapeHtml(order.sourcePortal || 'the official government portal')} ↗</a>.`;
+            govNotice.style.display = 'block';
+        } else if (govNotice) {
+            govNotice.style.display = 'none';
+        }
         withdrawBidBtn.style.display = (!closed && existingMyBid) ? 'inline-flex' : 'none';
 
         const suggestedTotal = existingMyBid
