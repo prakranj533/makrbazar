@@ -77,7 +77,44 @@ const MSME_SESSION_KEY = 'makrbazar_msme_session';
 function getLinkedMsmeSession() {
     try {
         const raw = localStorage.getItem(MSME_SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.companyName && !parsed.ondc) {
+            const caps = Array.isArray(parsed.capabilities) ? parsed.capabilities : [];
+            const joined = caps.join(' ').toLowerCase();
+            const domain = /garment|textile|knitwear|apparel|fabric/.test(joined)
+                ? 'ONDC:RET12'
+                : (/pcb|electronic|smt|iot/.test(joined) ? 'ONDC:RET14' : 'ONDC:B2B');
+            const cityText = (parsed.city || '').toLowerCase();
+            const stdCode = cityText.includes('pune') ? 'std:020'
+                : cityText.includes('tiruppur') ? 'std:0421'
+                : cityText.includes('rajkot') ? 'std:0281'
+                : cityText.includes('chennai') ? 'std:044'
+                : cityText.includes('hyderabad') ? 'std:040'
+                : cityText.includes('delhi') || cityText.includes('noida') ? 'std:011'
+                : 'std:080';
+            const slug = (parsed.udyamNo || parsed.id || parsed.companyName).replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase() || 'LINKED';
+            parsed.ondc = {
+                linked: true,
+                subscriberId: 'makrbazar.com',
+                bppUri: 'https://makrbazar.com/ondc/bpp',
+                providerId: `MBZ-${slug}`,
+                domain,
+                stdCode,
+                city: parsed.city || 'Bengaluru',
+                state: parsed.state || 'Karnataka',
+                companyName: parsed.companyName,
+                udyamNo: parsed.udyamNo || '',
+                gstin: parsed.gstin || '',
+                capabilities: caps,
+                linkedAt: new Date().toISOString()
+            };
+            localStorage.setItem(MSME_SESSION_KEY, JSON.stringify(parsed));
+            const existing = getLinkedOndcProviders();
+            const updated = [parsed.ondc, ...existing.filter(p => p && p.providerId !== parsed.ondc.providerId)];
+            localStorage.setItem(ONDC_LINKED_PROVIDERS_KEY, JSON.stringify(updated));
+        }
+        return parsed;
     } catch {
         return null;
     }
