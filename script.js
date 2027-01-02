@@ -297,6 +297,11 @@ document.querySelectorAll('.nav-item.has-dropdown').forEach(item => {
 const mobileStyles = document.createElement('style');
 mobileStyles.textContent = `
     @media (max-width: 768px) {
+        .header {
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+
         .header .nav {
             flex-wrap: wrap;
             height: auto;
