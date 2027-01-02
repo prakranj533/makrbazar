@@ -156,7 +156,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const href = this.getAttribute('href');
         if (href !== '#') {
             e.preventDefault();
-            const target = document.querySelector(href);
+            const target = document.getElementById(href.slice(1));
             if (target) {
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
@@ -267,7 +267,7 @@ document.querySelectorAll('.nav-item.has-dropdown').forEach(item => {
     const dropdown = item.querySelector('.dropdown');
     
     button.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === ' ' || (e.key === 'Enter' && button.tagName !== 'A')) {
             e.preventDefault();
             const expanded = button.getAttribute('aria-expanded') === 'true';
             button.setAttribute('aria-expanded', !expanded);
