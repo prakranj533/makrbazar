@@ -156,7 +156,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const href = this.getAttribute('href');
         if (href !== '#') {
             e.preventDefault();
-            const target = document.querySelector(href);
+            const target = document.getElementById(href.slice(1));
             if (target) {
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
