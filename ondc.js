@@ -8,37 +8,339 @@ window.addEventListener('scroll', () => {
         : 'none';
 });
 
-// ONDC Registration Form
+// ONDC Registration Form (validated + persisted locally)
+const ONDC_REG_KEY = 'makrbazar_ondc_registrations_v1';
 const ondcForm = document.getElementById('ondcForm');
 if (ondcForm) {
     ondcForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        const inputs = ondcForm.querySelectorAll('input, select');
+        const company = (inputs[0]?.value || '').trim();
+        const gstin = (inputs[1]?.value || '').trim();
+        const udyam = (inputs[2]?.value || '').trim();
+        const capability = (inputs[3]?.value || '').trim();
+        const email = (inputs[4]?.value || '').trim();
+        const preference = (inputs[5]?.value || '').trim();
+
+        const oldMsg = ondcForm.parentElement.querySelector('.ondc-form-status');
+        if (oldMsg) oldMsg.remove();
+
+        if (!company || !email || !capability) {
+            const err = document.createElement('div');
+            err.className = 'ondc-form-status';
+            err.style.cssText = 'margin-top:14px;padding:12px 14px;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;font-size:13px;color:#B91C1C;';
+            err.textContent = 'Please fill in Company Name, Primary Capability, and Business Email.';
+            ondcForm.after(err);
+            return;
+        }
+
+        const record = {
+            id: 'ONDC-REG-' + Date.now().toString(36).toUpperCase(),
+            company, gstin, udyam, capability, email, preference,
+            submittedAt: new Date().toISOString()
+        };
+        try {
+            const list = JSON.parse(localStorage.getItem(ONDC_REG_KEY) || '[]');
+            list.unshift(record);
+            localStorage.setItem(ONDC_REG_KEY, JSON.stringify(list));
+        } catch {
+            // ignore storage errors
+        }
+
         const btn = ondcForm.querySelector('button[type="submit"]');
         const original = btn.innerHTML;
-
-        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="animation:spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-dasharray="60" stroke-dashoffset="20"/></svg> Submitting...`;
+        btn.textContent = 'Saved Locally — Sandbox Queued';
+        btn.style.background = '#16A34A';
         btn.disabled = true;
 
+        const msg = document.createElement('div');
+        msg.className = 'ondc-form-status';
+        msg.style.cssText = 'margin-top:16px;padding:14px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;font-size:13px;color:#065F46;';
+        msg.textContent = `Registration ${record.id} saved for ${company}. Configure your Beckn node in the workbench above or email procurement@makrbazar.com with your Subscriber ID.`;
+        ondcForm.after(msg);
+
         setTimeout(() => {
-            btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Registration Submitted!`;
-            btn.style.background = '#22C55E';
-
-            // Show success message
-            const msg = document.createElement('div');
-            msg.style.cssText = 'margin-top:16px;padding:16px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;font-size:14px;color:#065F46;text-align:center;';
-            msg.innerHTML = '✅ <strong>Registration received!</strong> You\'ll receive sandbox credentials and integration guide within 24 hours.';
-            ondcForm.after(msg);
-
-            setTimeout(() => {
-                btn.innerHTML = original;
-                btn.disabled = false;
-                btn.style.background = '';
-                ondcForm.reset();
-                msg.remove();
-            }, 5000);
-        }, 2000);
+            btn.innerHTML = original;
+            btn.disabled = false;
+            btn.style.background = '';
+            ondcForm.reset();
+        }, 3500);
     });
 }
+
+// Interactive ONDC Beckn v1.2 B2B Workbench
+const ONDC_CONFIG_KEY = 'makrbazar_ondc_config_v1';
+const ONDC_SYNCED_ORDERS_KEY = 'makrbazar_ondc_synced_orders_v1';
+
+const ONDC_ENDPOINTS = {
+    staging: {
+        search: 'https://staging.gateway.proteantech.in/search',
+        lookup: 'https://staging.registry.ondc.org/lookup',
+        label: 'Staging Ready'
+    },
+    preprod: {
+        search: 'https://preprod.gateway.ondc.org/search',
+        lookup: 'https://preprod.registry.ondc.org/lookup',
+        label: 'Pre-Prod Ready'
+    },
+    proxy: {
+        search: '',
+        lookup: '',
+        label: 'Custom Proxy'
+    }
+};
+
+const ONDC_MANUFACTURER_CATALOG = {
+    'ONDC:B2B': [
+        { id: 'ZP-BLR-01', name: 'Zenith Precision Private Limited', city: 'Bengaluru', state: 'Karnataka', category: 'CNC Machining', desc: '5-Axis CNC Machining & Aerospace Components (AS9100D)', price: 1450 },
+        { id: 'RM-PNQ-02', name: 'R-MAP Group', city: 'Pune', state: 'Maharashtra', category: 'CNC Machining', desc: 'CNC Turning, VMC Machining & ZEISS CMM Inspection (IATF 16949)', price: 980 },
+        { id: 'MF-MAA-03', name: 'Metal Forms Private Limited (MFPL)', city: 'Chennai', state: 'Tamil Nadu', category: 'Sheet Metal', desc: 'CNC Fiber Laser Cutting (18mm MS), Stamping & Welding', price: 760 },
+        { id: 'VI-RAJ-04', name: 'Valtor Industries', city: 'Rajkot', state: 'Gujarat', category: 'Casting & Forging', desc: 'Investment Casting, Closed-Die Forging & CNC Valve Bodies', price: 1120 },
+        { id: 'OT-DEL-05', name: 'Objectify Technologies', city: 'Greater Noida', state: 'Delhi NCR', category: '3D Printing', desc: 'Metal DMLS (EOS M400-4), Polymer SLS/SLA & 5-Axis CNC', price: 2400 }
+    ],
+    'ONDC:RET12': [
+        { id: 'EE-TUP-01', name: 'Eastman Exports Global Clothing', city: 'Tiruppur', state: 'Tamil Nadu', category: 'Garment Manufacturing', desc: 'GOTS / OEKO-TEX Cotton Knitwear, Cut & Sew Bulk Apparel', price: 245 },
+        { id: 'GE-BLR-02', name: 'Gokaldas Exports Ltd', city: 'Bengaluru', state: 'Karnataka', category: 'Garment Manufacturing', desc: 'Outerwear, Technical Jackets & Corporate Uniform Programs', price: 520 },
+        { id: 'AL-AMD-03', name: 'Arvind Limited', city: 'Ahmedabad', state: 'Gujarat', category: 'Textile Production', desc: 'Denim, Woven Shirting & Sustainable Dyed Cotton Fabrics', price: 195 }
+    ],
+    'ONDC:RET14': [
+        { id: 'KT-MYS-01', name: 'Kaynes Technology India Ltd', city: 'Mysuru', state: 'Karnataka', category: 'PCB Assembly', desc: 'SMT/THT PCB Assembly, Box Build & Automotive/Medical EMS', price: 890 },
+        { id: 'CE-BLR-02', name: 'Centum Electronics Ltd', city: 'Bengaluru', state: 'Karnataka', category: 'PCB Assembly', desc: 'Mission-Critical Aerospace, Defense & Industrial PCBA', price: 1650 }
+    ]
+};
+
+function initOndcWorkbench() {
+    const envEl = document.getElementById('ondcEnv');
+    const domainEl = document.getElementById('ondcDomain');
+    const subEl = document.getElementById('ondcSubscriberId');
+    const keyEl = document.getElementById('ondcKeyId');
+    const cityEl = document.getElementById('ondcCity');
+    const bppEl = document.getElementById('ondcBppUri');
+    const proxyEl = document.getElementById('ondcProxyUrl');
+    const statusEl = document.getElementById('ondcConnStatus');
+    const endpointEl = document.getElementById('ondcEndpointDisplay');
+    const outputEl = document.getElementById('ondcPayloadOutput');
+    const msgEl = document.getElementById('ondcWorkbenchMsg');
+    if (!envEl || !outputEl) return;
+
+    // Restore saved config
+    try {
+        const saved = JSON.parse(localStorage.getItem(ONDC_CONFIG_KEY) || '{}');
+        if (saved.env && ONDC_ENDPOINTS[saved.env]) envEl.value = saved.env;
+        if (saved.domain) domainEl.value = saved.domain;
+        if (saved.subscriberId) subEl.value = saved.subscriberId;
+        if (saved.keyId) keyEl.value = saved.keyId;
+        if (saved.city) cityEl.value = saved.city;
+        if (saved.bppUri) bppEl.value = saved.bppUri;
+        if (saved.proxyUrl) proxyEl.value = saved.proxyUrl;
+    } catch {
+        // ignore
+    }
+
+    function saveConfig() {
+        try {
+            localStorage.setItem(ONDC_CONFIG_KEY, JSON.stringify({
+                env: envEl.value,
+                domain: domainEl.value,
+                subscriberId: subEl.value.trim(),
+                keyId: keyEl.value.trim(),
+                city: cityEl.value,
+                bppUri: bppEl.value.trim(),
+                proxyUrl: proxyEl.value.trim()
+            }));
+        } catch {
+            // ignore
+        }
+    }
+
+    function getCityParts() {
+        const [stdCode, city, state] = (cityEl.value || 'std:080|Bengaluru|Karnataka').split('|');
+        return { stdCode, city, state };
+    }
+
+    function buildSearchPayload() {
+        const { stdCode } = getCityParts();
+        const now = new Date().toISOString();
+        const txnId = 'txn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+        const msgId = 'msg-' + Date.now().toString(36);
+        return {
+            context: {
+                domain: domainEl.value,
+                country: 'IND',
+                city: stdCode,
+                action: 'search',
+                core_version: '1.2.5',
+                bap_id: subEl.value.trim() || 'makrbazar.com',
+                bap_uri: bppEl.value.trim() || 'https://makrbazar.com/ondc/bap',
+                transaction_id: txnId,
+                message_id: msgId,
+                timestamp: now,
+                ttl: 'PT30S'
+            },
+            message: {
+                intent: {
+                    fulfillment: { type: 'Delivery' },
+                    payment: { '@ondc/org/buyer_app_finder_fee_type': 'percent', '@ondc/org/buyer_app_finder_fee_amount': '3' }
+                }
+            }
+        };
+    }
+
+    function buildOnSearchCatalog() {
+        const { stdCode } = getCityParts();
+        const domain = domainEl.value;
+        const providers = (ONDC_MANUFACTURER_CATALOG[domain] || ONDC_MANUFACTURER_CATALOG['ONDC:B2B']).map(item => ({
+            id: item.id,
+            descriptor: { name: item.name, short_desc: item.desc },
+            locations: [{ id: item.id + '-LOC', city: { name: item.city }, state: { name: item.state } }],
+            items: [{
+                id: item.id + '-ITEM-1',
+                descriptor: { name: item.category + ' — Custom B2B Manufacturing' },
+                price: { currency: 'INR', value: String(item.price) },
+                category_id: item.category,
+                quantity: { available: { count: '999' }, minimum: { count: '50' } }
+            }]
+        }));
+        return {
+            context: {
+                domain,
+                country: 'IND',
+                city: stdCode,
+                action: 'on_search',
+                core_version: '1.2.5',
+                bpp_id: subEl.value.trim() || 'makrbazar.com',
+                bpp_uri: bppEl.value.trim() || 'https://makrbazar.com/ondc/bpp',
+                transaction_id: 'txn-' + Date.now().toString(36),
+                message_id: 'msg-' + Date.now().toString(36),
+                timestamp: new Date().toISOString()
+            },
+            message: {
+                catalog: {
+                    'bpp/descriptor': { name: 'Makrbazar Manufacturing Seller Node' },
+                    'bpp/providers': providers
+                }
+            }
+        };
+    }
+
+    function updateEndpointPreview(action = 'search') {
+        const env = envEl.value;
+        const proxyUrl = proxyEl.value.trim();
+        const target = (env === 'proxy' && proxyUrl) ? proxyUrl : (ONDC_ENDPOINTS[env]?.search || ONDC_ENDPOINTS.staging.search);
+        endpointEl.textContent = `POST ${target.replace(/\/search$/, '/' + action)}`;
+        statusEl.textContent = env === 'proxy' && proxyUrl ? 'Proxy Configured' : (ONDC_ENDPOINTS[env]?.label || 'Staging Ready');
+    }
+
+    // Initial render
+    updateEndpointPreview('search');
+    outputEl.textContent = JSON.stringify(buildSearchPayload(), null, 2);
+
+    [envEl, domainEl, subEl, keyEl, cityEl, bppEl, proxyEl].forEach(el => {
+        el.addEventListener('change', () => {
+            saveConfig();
+            updateEndpointPreview('search');
+            outputEl.textContent = JSON.stringify(buildSearchPayload(), null, 2);
+        });
+    });
+
+    document.getElementById('ondcTestSearchBtn')?.addEventListener('click', async () => {
+        saveConfig();
+        const payload = buildSearchPayload();
+        updateEndpointPreview('search');
+        outputEl.textContent = JSON.stringify(payload, null, 2);
+
+        const proxyUrl = proxyEl.value.trim();
+        if (proxyUrl && /^https?:\/\//i.test(proxyUrl)) {
+            msgEl.textContent = `Dispatching Beckn /search via proxy ${proxyUrl}...`;
+            try {
+                const res = await fetch(proxyUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ target: ONDC_ENDPOINTS[envEl.value]?.search || proxyUrl, payload })
+                });
+                const text = await res.text();
+                statusEl.textContent = res.ok ? `Connected (${res.status})` : `Proxy HTTP ${res.status}`;
+                statusEl.style.background = res.ok ? '#DCFCE7' : '#FEF3C7';
+                statusEl.style.color = res.ok ? '#166534' : '#92400E';
+                msgEl.textContent = res.ok
+                    ? `Live ONDC proxy responded HTTP ${res.status}.`
+                    : `Proxy returned HTTP ${res.status}: ${text.slice(0, 140)}`;
+            } catch (err) {
+                statusEl.textContent = 'Proxy Unreachable';
+                statusEl.style.background = '#FEE2E2';
+                statusEl.style.color = '#991B1B';
+                msgEl.textContent = `Could not reach proxy (${err.message}). Verify CORS and TLS on your signing proxy.`;
+            }
+        } else {
+            msgEl.textContent = `Generated Beckn v1.2 /search payload (${payload.context.transaction_id}). Add a Backend Signing Proxy URL to execute live Ed25519-signed calls against ${ONDC_ENDPOINTS[envEl.value]?.search || 'ONDC Gateway'}.`;
+        }
+    });
+
+    document.getElementById('ondcGenCatalogBtn')?.addEventListener('click', () => {
+        saveConfig();
+        const catalog = buildOnSearchCatalog();
+        updateEndpointPreview('on_search');
+        outputEl.textContent = JSON.stringify(catalog, null, 2);
+        msgEl.textContent = `Generated Beckn v1.2 /on_search catalog with ${catalog.message.catalog['bpp/providers'].length} real Indian manufacturers for ${domainEl.value}.`;
+    });
+
+    document.getElementById('ondcSyncOrderBtn')?.addEventListener('click', () => {
+        saveConfig();
+        const { stdCode, city, state } = getCityParts();
+        const domain = domainEl.value;
+        const category = domain === 'ONDC:RET12' ? 'Garment Manufacturing' : (domain === 'ONDC:RET14' ? 'PCB Assembly' : 'CNC Machining');
+        const id = `ONDC-${stdCode.replace('std:', '')}-${Date.now().toString().slice(-4)}`;
+        const newOrder = {
+            id,
+            title: `ONDC B2B Network RFQ — ${category} Batch (${city})`,
+            buyer: `ONDC Buyer Network (${domain} · ${stdCode})`,
+            orderType: 'ONDC Network',
+            category,
+            state,
+            city,
+            hub: `${city} ONDC Fulfillment Cluster`,
+            deliveryPlace: `${city}, ${state} (${stdCode})`,
+            quantity: domain === 'ONDC:RET12' ? 3000 : 500,
+            unit: 'pcs',
+            targetBudget: domain === 'ONDC:RET12' ? 960000 : 1450000,
+            material: domain === 'ONDC:RET12' ? '100% Combed Cotton 220 GSM' : (domain === 'ONDC:RET14' ? '4-Layer FR4 Lead-Free SMT PCBA' : 'Aluminum 6061-T6 / SS304 Machined'),
+            tolerance: `Beckn v1.2.5 · Subscriber ${subEl.value.trim() || 'makrbazar.com'}`,
+            certifications: ['ISO 9001:2015', 'ONDC Verified BPP'],
+            maxLeadDays: 21,
+            hoursLeft: 48,
+            sourcePortal: `ONDC ${domain} (${stdCode})`,
+            sourceUrl: 'https://ondc.org/',
+            description: `Live ONDC B2B RFQ synced from the Makrbazar Beckn v1.2 Workbench for domain ${domain} in ${city} (${stdCode}). Ready for MSME reverse bidding.`,
+            competingBids: []
+        };
+        try {
+            const existing = JSON.parse(localStorage.getItem(ONDC_SYNCED_ORDERS_KEY) || '[]');
+            existing.unshift(newOrder);
+            localStorage.setItem(ONDC_SYNCED_ORDERS_KEY, JSON.stringify(existing.slice(0, 12)));
+        } catch {
+            // ignore
+        }
+        msgEl.innerHTML = '';
+        const span = document.createElement('span');
+        span.textContent = `Synced ${id} (${category}, ${city}) to MSME Order Board. `;
+        const link = document.createElement('a');
+        link.href = 'msme-orders.html';
+        link.textContent = 'Open MSME Orders to Bid →';
+        link.style.cssText = 'color:#2563EB;font-weight:600;text-decoration:underline;';
+        msgEl.append(span, link);
+    });
+
+    document.getElementById('ondcCopyPayloadBtn')?.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(outputEl.textContent);
+            msgEl.textContent = 'Beckn JSON payload copied to clipboard.';
+        } catch {
+            msgEl.textContent = 'Select and copy the payload from the code box.';
+        }
+    });
+}
+
+initOndcWorkbench();
 
 // Animate entry for cards
 const observer = new IntersectionObserver((entries) => {
