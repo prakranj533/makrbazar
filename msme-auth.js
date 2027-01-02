@@ -221,7 +221,7 @@ function linkMsmeToOndc(account) {
 
     try {
         const providers = JSON.parse(localStorage.getItem(ONDC_LINKED_PROVIDERS_KEY) || '[]');
-        const next = [ondcProfile, ...providers.filter(p => p && p.providerId !== providerId)].slice(0, 20);
+        const next = [ondcProfile, ...providers.filter(p => p && p.providerId !== providerId)];
         localStorage.setItem(ONDC_LINKED_PROVIDERS_KEY, JSON.stringify(next));
 
         const existingCfg = JSON.parse(localStorage.getItem(ONDC_WORKBENCH_CONFIG_KEY) || '{}');
