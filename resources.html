@@ -139,6 +139,7 @@
                     <div class="calc-highlight">
                         <div class="calc-highlight-label">Suggested Competitive L1 Bid Band (Pre-Tax)</div>
                         <div class="calc-highlight-value" id="resBidBand">₹4,75,756 – ₹5,00,796</div>
+                        <p class="calc-note" id="calcError" style="color:#FCA5A5;display:none;" role="alert"></p>
                         <p class="calc-note">Includes 5% reverse-auction headroom. Ready to bid? <a href="msme-orders.html" style="color:#93C5FD;font-weight:600;">Open MSME Order Board →</a></p>
                     </div>
                 </div>
@@ -324,8 +325,19 @@
             const marginEl = document.getElementById('calcMargin');
             const urgencyEl = document.getElementById('calcUrgency');
 
+            const calcErrorEl = document.getElementById('calcError');
+
             function formatINR(num) {
                 return '₹' + Math.round(num).toLocaleString('en-IN');
+            }
+
+            function clearResults(message, gstRate) {
+                ['resBase', 'resFreight', 'resPreTax', 'resGst', 'resUnitPrice', 'resBidBand'].forEach(id => {
+                    document.getElementById(id).textContent = '—';
+                });
+                document.getElementById('resGstRate').textContent = String(gstRate);
+                calcErrorEl.textContent = message;
+                calcErrorEl.style.display = 'block';
             }
 
             function updateCalculator() {
@@ -333,11 +345,33 @@
                 const gstRate = Number(selected.dataset.gst || 18);
                 const setup = Number(selected.dataset.setup || 5000);
                 const freightRate = Number(selected.dataset.freight || 0.03);
-                const qty = Math.max(1, Number(qtyEl.value) || 1);
-                const unitCost = Math.max(1, Number(unitCostEl.value) || 1);
-                const margin = Math.max(0, Number(marginEl.value) || 0) / 100;
+
+                const qtyRaw = qtyEl.value.trim();
+                const unitCostRaw = unitCostEl.value.trim();
+                const marginRaw = marginEl.value.trim();
+
+                const qty = Number(qtyRaw);
+                const unitCost = Number(unitCostRaw);
+                const marginPct = Number(marginRaw);
                 const urgency = Number(urgencyEl.value) || 1;
 
+                if (!qtyRaw || !Number.isInteger(qty) || qty < 1) {
+                    clearResults('Enter a whole-number order quantity of at least 1 unit.', gstRate);
+                    return;
+                }
+                if (!unitCostRaw || !Number.isFinite(unitCost) || unitCost < 1) {
+                    clearResults('Enter a direct unit cost of at least ₹1.', gstRate);
+                    return;
+                }
+                if (!marginRaw || !Number.isFinite(marginPct) || marginPct < 0 || marginPct > 60) {
+                    clearResults('Enter a target margin between 0% and 60%.', gstRate);
+                    return;
+                }
+
+                calcErrorEl.style.display = 'none';
+                calcErrorEl.textContent = '';
+
+                const margin = marginPct / 100;
                 const base = (qty * unitCost + setup) * urgency;
                 const freight = base * freightRate;
                 const preTax = (base + freight) / (1 - margin);
