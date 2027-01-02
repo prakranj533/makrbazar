@@ -58,6 +58,34 @@ let activeFilters = {
     rating: '4.0'
 };
 
+// Maps each category (nav links, ?category= param, quick chips) to tag keywords
+const categoryKeywords = {
+    cnc: ['cnc', 'machining', 'milling', 'grinding'],
+    sheet: ['sheet metal', 'laser cutting'],
+    injection: ['injection', 'blow molding'],
+    casting: ['casting', 'forging'],
+    welding: ['welding', 'fabrication'],
+    pcb: ['pcb', 'smt', 'box build'],
+    '3d': ['3d', 'fdm', 'sla', 'prototyping'],
+    garment: ['garment', 'cut & sew', 'knitwear', 't-shirt', 'uniform', 'activewear', 'embroidery', 'private label', 'fashion'],
+    textile: ['textile', 'woven', 'yarn', 'fabric', 'dyeing'],
+    electronics: ['electronic', 'pcb', 'smt', 'iot', 'box build'],
+    aerospace: ['aerospace', 'defense'],
+    automotive: ['automotive'],
+    medical: ['medical'],
+    energy: ['energy', 'power'],
+    precision: ['precision', 'grinding', 'milling'],
+    heavy: ['heavy', 'industrial'],
+    industrial: ['industrial', 'heavy'],
+    defense: ['defense', 'aerospace']
+};
+
+function cardMatchesCategory(card, category) {
+    const keywords = categoryKeywords[category] || [category];
+    const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent.toLowerCase());
+    return keywords.some(kw => tags.some(tag => tag.includes(kw)));
+}
+
 // Update active filters display
 function updateActiveFilters() {
     const chips = [];
@@ -211,11 +239,8 @@ quickChips.forEach(chip => {
         if (filter === 'all') {
             supplierCards.forEach(card => card.style.display = 'block');
         } else {
-            // Demo filtering - in real app would filter by capability data attribute
             supplierCards.forEach(card => {
-                const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent.toLowerCase());
-                const hasCapability = tags.some(tag => tag.includes(filter.toLowerCase()));
-                card.style.display = hasCapability ? 'block' : 'none';
+                card.style.display = cardMatchesCategory(card, filter) ? 'block' : 'none';
             });
         }
     });
@@ -334,9 +359,18 @@ function handleUrlParams() {
             if (checkbox) {
                 checkbox.checked = true;
                 activeFilters.capabilities.push(category);
-                filterSuppliers();
-                document.querySelector('.suppliers-results').scrollIntoView({ behavior: 'smooth' });
             }
+            // Tag-match so categories without a chip (aerospace, energy, ...) still filter
+            let matched = 0;
+            supplierCards.forEach(card => {
+                const show = cardMatchesCategory(card, category);
+                card.style.display = show ? 'block' : 'none';
+                if (show) matched++;
+            });
+            if (!matched) {
+                filterSuppliers();
+            }
+            document.querySelector('.suppliers-results').scrollIntoView({ behavior: 'smooth' });
         }
     }
 }
