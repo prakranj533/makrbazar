@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing Resources & Cost Calculator - Makrbazar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <svg width="180" height="40" viewBox="0 0 180 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="#2563EB"/>
+                        <path d="M12 20L20 12L28 20L20 28L12 20Z" fill="white"/>
+                        <text x="48" y="27" font-family="Inter" font-weight="700" font-size="20" fill="#1E293B">Makrbazar</text>
+                    </svg>
+                </a>
+
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="suppliers.html" class="nav-link">Suppliers</a>
+                    <a href="ondc.html" class="nav-link">ONDC Network</a>
+                    <a href="msme-orders.html" class="nav-link">MSME Orders</a>
+                    <a href="resources.html" class="nav-link active">Resources</a>
+                    <a href="enterprise.html" class="nav-link">Enterprise</a>
+                </div>
+
+                <div class="nav-actions">
+                    <a href="msme-login.html" class="btn btn-ghost">MSME Sign In</a>
+                    <a href="index.html#rfq" class="btn btn-primary">Request Quote</a>
+                </div>
+
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-badge">Knowledge Hub for Buyers &amp; MSMEs</div>
+            <h1 class="page-hero-title">Manufacturing Guides, Cost Estimator &amp; Bidding Playbooks</h1>
+            <p class="page-hero-desc">
+                Practical DFM standards, live landed-cost and L1 bid estimation, and industrial cluster case studies built for Indian MSME manufacturers and B2B procurement teams.
+            </p>
+            <div class="page-hero-actions">
+                <a href="#calculator" class="btn btn-primary btn-lg">Open Cost Calculator</a>
+                <a href="#guides" class="btn btn-outline-dark btn-lg">Browse DFM Guides</a>
+                <a href="msme-orders.html" class="btn btn-outline-dark btn-lg">View Live MSME Orders</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Calculator -->
+    <section class="page-section alt-bg" id="calculator">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-eyebrow">Interactive Tool</span>
+                <h2 class="section-heading">Manufacturing Cost &amp; L1 Bid Estimator</h2>
+                <p class="section-subtext">
+                    Estimate batch manufacturing cost, GST, and a competitive reverse-auction L1 bid band before submitting quotes on the Makrbazar Order Board.
+                </p>
+            </div>
+
+            <div class="calc-layout">
+                <div class="calc-panel">
+                    <div class="calc-form-grid">
+                        <div class="field-group full">
+                            <label class="field-label" for="calcProcess">Manufacturing Process</label>
+                            <select id="calcProcess" class="field-select">
+                                <option value="cnc" data-gst="18" data-setup="6500" data-freight="0.03">CNC Machining &amp; Precision Turning (18% GST)</option>
+                                <option value="sheet" data-gst="18" data-setup="4500" data-freight="0.04">Sheet Metal &amp; Fabrication (18% GST)</option>
+                                <option value="molding" data-gst="18" data-setup="18000" data-freight="0.035">Injection Molding &amp; Tooling (18% GST)</option>
+                                <option value="pcb" data-gst="18" data-setup="9000" data-freight="0.02">PCB Assembly &amp; Electronics (18% GST)</option>
+                                <option value="garment" data-gst="12" data-setup="3000" data-freight="0.025">Garment &amp; Textile Production (12% GST)</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="calcQty">Order Quantity (Units)</label>
+                            <input type="number" id="calcQty" class="field-input" value="1000" min="1" step="1">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="calcUnitCost">Direct Unit Cost (INR)</label>
+                            <input type="number" id="calcUnitCost" class="field-input" value="420" min="1" step="1">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="calcMargin">Target Margin (%)</label>
+                            <input type="number" id="calcMargin" class="field-input" value="14" min="0" max="60" step="0.5">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="calcUrgency">Delivery Timeline</label>
+                            <select id="calcUrgency" class="field-select">
+                                <option value="1">Standard Lead Time (0% rush)</option>
+                                <option value="1.08">Fast-Track (&lt;14 days, +8%)</option>
+                                <option value="1.15">Express (&lt;7 days, +15%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-results">
+                    <h3>Estimated Quote Breakdown</h3>
+                    <div class="calc-row">
+                        <span>Base Production + Setup</span>
+                        <strong id="resBase">₹4,26,500</strong>
+                    </div>
+                    <div class="calc-row">
+                        <span>Packaging &amp; Cluster Freight</span>
+                        <strong id="resFreight">₹12,795</strong>
+                    </div>
+                    <div class="calc-row">
+                        <span>Pre-Tax Quote (Ex-Works)</span>
+                        <strong id="resPreTax">₹5,00,796</strong>
+                    </div>
+                    <div class="calc-row">
+                        <span>Estimated GST (<span id="resGstRate">18</span>%)</span>
+                        <strong id="resGst">₹90,143</strong>
+                    </div>
+                    <div class="calc-row">
+                        <span>Effective Unit Price (Pre-Tax)</span>
+                        <strong id="resUnitPrice">₹500.80</strong>
+                    </div>
+
+                    <div class="calc-highlight">
+                        <div class="calc-highlight-label">Suggested Competitive L1 Bid Band (Pre-Tax)</div>
+                        <div class="calc-highlight-value" id="resBidBand">₹4,75,756 – ₹5,00,796</div>
+                        <p class="calc-note">Includes 5% reverse-auction headroom. Ready to bid? <a href="msme-orders.html" style="color:#93C5FD;font-weight:600;">Open MSME Order Board →</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DFM & Sourcing Guides -->
+    <section class="page-section" id="guides">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-eyebrow">Design &amp; Procurement Guides</span>
+                <h2 class="section-heading">Engineering &amp; MSME Readiness Guides</h2>
+                <p class="section-subtext">
+                    Filter by manufacturing discipline to review standard tolerances, RFQ documentation checklists, and compliance rules.
+                </p>
+            </div>
+
+            <div class="resource-tabs" id="resourceTabs">
+                <button type="button" class="resource-tab active" data-category="all">All Guides</button>
+                <button type="button" class="resource-tab" data-category="cnc">CNC &amp; Precision</button>
+                <button type="button" class="resource-tab" data-category="sheet">Sheet Metal</button>
+                <button type="button" class="resource-tab" data-category="molding">Molding &amp; PCB</button>
+                <button type="button" class="resource-tab" data-category="textile">Garment &amp; Textile</button>
+                <button type="button" class="resource-tab" data-category="msme">MSME Bidding &amp; ONDC</button>
+            </div>
+
+            <div class="cards-grid-3" id="guidesGrid">
+                <article class="info-card" data-category="cnc">
+                    <span class="card-tag">CNC &amp; Precision</span>
+                    <h3 class="card-title">CNC Machining DFM &amp; ISO 2768 Tolerances</h3>
+                    <p class="card-desc">Avoid unnecessary grinding costs by specifying ISO 2768-mK for general features and tight tolerances only on mating bores.</p>
+                    <ul class="spec-list">
+                        <li>Standard tolerance: ±0.05 mm; precision: ±0.01 mm</li>
+                        <li>Internal corner radii: ≥ 1/3 of pocket depth</li>
+                        <li>Recommended CAD formats: STEP, IGES + 2D GD&amp;T PDF</li>
+                    </ul>
+                </article>
+
+                <article class="info-card" data-category="sheet">
+                    <span class="card-tag">Sheet Metal</span>
+                    <h3 class="card-title">Sheet Metal Bend Radius &amp; Laser Nesting</h3>
+                    <p class="card-desc">Standardize gauges (1.2 mm – 3.0 mm CRCA/SS304) and bend radii to cut tooling changeover time across Pune &amp; Faridabad shops.</p>
+                    <ul class="spec-list">
+                        <li>Minimum inside bend radius ≥ sheet thickness (1T)</li>
+                        <li>Hole-to-bend distance ≥ 2.5T + bend radius</li>
+                        <li>Powder coat thickness: 60–80 microns salt-spray tested</li>
+                    </ul>
+                </article>
+
+                <article class="info-card" data-category="molding">
+                    <span class="card-tag">Molding &amp; PCB</span>
+                    <h3 class="card-title">Injection Molding &amp; SMT PCB Assembly</h3>
+                    <p class="card-desc">Reduce mold cycle time and SMT defects with uniform wall sections, proper draft angles, and complete Gerber + BOM packages.</p>
+                    <ul class="spec-list">
+                        <li>Draft angle: 1°–2° on textured molded surfaces</li>
+                        <li>PCB files: Gerber RS-274X, Centroid, Approved AVL</li>
+                        <li>IPC-A-610 Class 2 &amp; Class 3 inspection checklists</li>
+                    </ul>
+                </article>
+
+                <article class="info-card" data-category="textile">
+                    <span class="card-tag">Garment &amp; Textile</span>
+                    <h3 class="card-title">Export Apparel Tech-Pack &amp; GSM Guide</h3>
+                    <p class="card-desc">Prepare factory-ready tech packs for Tiruppur, Surat, and Noida textile hubs with shrinkage, AQL 2.5, and GOTS/OEKO-TEX specs.</p>
+                    <ul class="spec-list">
+                        <li>Include graded size spec sheet &amp; stitch-per-inch (SPI)</li>
+                        <li>Lab dip &amp; wash-fastness approval before bulk cutting</li>
+                        <li>MOQ benchmarks: 500–2,000 pcs per colorway</li>
+                    </ul>
+                </article>
+
+                <article class="info-card" data-category="msme">
+                    <span class="card-tag">MSME Bidding</span>
+                    <h3 class="card-title">How MSMEs Win L1 Enterprise Reverse Auctions</h3>
+                    <p class="card-desc">Step-by-step bidding playbook for Udyam-registered workshops competing on place-wise Makrbazar orders.</p>
+                    <ul class="spec-list">
+                        <li>Keep Udyam, GSTIN, and ISO 9001 certificates ready</li>
+                        <li>Filter "Near My Factory" to save 4–7% on freight</li>
+                        <li>Submit clean lead times within the buyer's max window</li>
+                    </ul>
+                </article>
+
+                <article class="info-card" data-category="msme">
+                    <span class="card-tag">ONDC Network</span>
+                    <h3 class="card-title">Publishing B2B Catalogs on ONDC (Beckn v1.1)</h3>
+                    <p class="card-desc">Connect your Makrbazar factory profile to 200+ ONDC buyer apps with standardized HSN codes, MOQ tiers, and SLA terms.</p>
+                    <ul class="spec-list">
+                        <li>HSN-mapped SKU schemas for industrial &amp; textile goods</li>
+                        <li>Automated RFQ-to-order webhook fulfillment</li>
+                        <li><a href="ondc.html" style="color:var(--primary);font-weight:600;">Read full ONDC technical specs →</a></li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="page-section alt-bg" id="case-studies">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-eyebrow">Cluster Case Studies</span>
+                <h2 class="section-heading">Real Sourcing Outcomes Across Indian Industrial Hubs</h2>
+                <p class="section-subtext">
+                    See how OEM buyers and regional MSME units cut lead times and procurement cost using place-wise order discovery.
+                </p>
+            </div>
+
+            <div class="cards-grid-3">
+                <article class="info-card">
+                    <span class="card-tag">Pune / Chakan MIDC</span>
+                    <h3 class="card-title">EV Powertrain Housing — 22% Cost Reduction</h3>
+                    <p class="card-desc">An EV Tier-1 buyer routed a 4,000-unit aluminum CNC housing RFQ to 14 Chakan &amp; Bhosari MSMEs via reverse bidding.</p>
+                    <ul class="spec-list">
+                        <li>7 competitive bids received in 18 hours</li>
+                        <li>First-article PPAP approved in 11 days</li>
+                        <li>Zero interstate freight overhead</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-tag">Tiruppur Cluster</span>
+                    <h3 class="card-title">Organic Knitwear Export — 16-Day Turnaround</h3>
+                    <p class="card-desc">A European retail brand matched with GOTS-certified Tiruppur knitwear MSMEs for a 15,000-piece seasonal replenishment.</p>
+                    <ul class="spec-list">
+                        <li>AQL 2.5 final inspection passed at 99.4%</li>
+                        <li>Direct factory pricing saved 19% vs. brokers</li>
+                        <li>Repeat quarterly contract awarded</li>
+                    </ul>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-tag">Rajkot / Peenya Hubs</span>
+                    <h3 class="card-title">Hydraulic Valve Castings — Dual-Hub Resilience</h3>
+                    <p class="card-desc">An industrial machinery OEM split a high-volume ductile iron casting order across Rajkot and Bengaluru to eliminate delays.</p>
+                    <ul class="spec-list">
+                        <li>On-time delivery improved from 78% to 98%</li>
+                        <li>Unified inspection &amp; GST documentation</li>
+                        <li>100% digital bid audit trail</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Put These Resources Into Action</h2>
+                <p class="cta-description">
+                    Post an RFQ for instant multi-hub quotes, or sign in as an MSME to bid on live place-wise manufacturing orders.
+                </p>
+                <div class="cta-buttons">
+                    <a href="msme-login.html" class="btn btn-white btn-lg">MSME Sign In &amp; Bid</a>
+                    <a href="enterprise.html" class="btn btn-outline-white btn-lg">Explore Enterprise</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Makrbazar. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="index.html">Home</a>
+                    <a href="suppliers.html">Suppliers</a>
+                    <a href="msme-orders.html">MSME Orders</a>
+                    <a href="enterprise.html">Enterprise</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const processEl = document.getElementById('calcProcess');
+            const qtyEl = document.getElementById('calcQty');
+            const unitCostEl = document.getElementById('calcUnitCost');
+            const marginEl = document.getElementById('calcMargin');
+            const urgencyEl = document.getElementById('calcUrgency');
+
+            function formatINR(num) {
+                return '₹' + Math.round(num).toLocaleString('en-IN');
+            }
+
+            function updateCalculator() {
+                const selected = processEl.options[processEl.selectedIndex];
+                const gstRate = Number(selected.dataset.gst || 18);
+                const setup = Number(selected.dataset.setup || 5000);
+                const freightRate = Number(selected.dataset.freight || 0.03);
+                const qty = Math.max(1, Number(qtyEl.value) || 1);
+                const unitCost = Math.max(1, Number(unitCostEl.value) || 1);
+                const margin = Math.max(0, Number(marginEl.value) || 0) / 100;
+                const urgency = Number(urgencyEl.value) || 1;
+
+                const base = (qty * unitCost + setup) * urgency;
+                const freight = base * freightRate;
+                const preTax = (base + freight) * (1 + margin);
+                const gst = preTax * (gstRate / 100);
+                const unitPrice = preTax / qty;
+                const l1Low = preTax * 0.95;
+
+                document.getElementById('resBase').textContent = formatINR(base);
+                document.getElementById('resFreight').textContent = formatINR(freight);
+                document.getElementById('resPreTax').textContent = formatINR(preTax);
+                document.getElementById('resGstRate').textContent = String(gstRate);
+                document.getElementById('resGst').textContent = formatINR(gst);
+                document.getElementById('resUnitPrice').textContent = '₹' + unitPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                document.getElementById('resBidBand').textContent = formatINR(l1Low) + ' – ' + formatINR(preTax);
+            }
+
+            [processEl, qtyEl, unitCostEl, marginEl, urgencyEl].forEach(el => {
+                el.addEventListener('input', updateCalculator);
+                el.addEventListener('change', updateCalculator);
+            });
+            updateCalculator();
+
+            const tabs = document.querySelectorAll('#resourceTabs .resource-tab');
+            const cards = document.querySelectorAll('#guidesGrid .info-card');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const cat = tab.dataset.category;
+                    cards.forEach(card => {
+                        const show = cat === 'all' || card.dataset.category === cat;
+                        card.classList.toggle('is-hidden', !show);
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
