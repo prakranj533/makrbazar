@@ -202,7 +202,7 @@ document.getElementById('clearFilters').addEventListener('click', () => {
 // Quick chip filters
 const QUICK_FILTER_ALIASES = {
     garment: ['garment', 'apparel', 'cut & sew', 'knitwear', 'uniform', 'fashion', 'private label'],
-    textile: ['textile', 'fabric', 'woven', 'weaving', 'dyeing', 'cotton', 'linen', 'printing'],
+    textile: ['textile', 'fabric', 'woven', 'weaving', 'dyeing', 'cotton', 'linen', 'digital printing'],
     pcb: ['pcb', 'electronics', 'smt', 'box-build', 'assembly'],
     '3d': ['3d', 'additive', 'prototyping', 'sla', 'sls'],
     sheet: ['sheet', 'fabrication', 'laser', 'welding', 'stamping'],
