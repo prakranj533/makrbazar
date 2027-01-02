@@ -385,8 +385,235 @@ const SEED_ORDERS = [
         competingBids: [
             { bidder: 'Deccan MedPlast', city: 'Hyderabad', amount: 1065000, leadDays: 13, submittedAt: '2h ago' }
         ]
+    },
+    // Real Publicly Sourced Indian Government & PSU Manufacturing Tenders (GeM, CSIR-NAL, BHEL, Ministry of Railways, MHA, MSME)
+    {
+        id: 'GEM/2026/B/8435405',
+        title: 'Supply of Central Fuselage Assembly Jig Structure (CSIR-NAL)',
+        buyer: 'CSIR - National Aerospace Laboratories (Govt. of India)',
+        orderType: 'PSU / Govt Tender',
+        category: 'Sheet Metal',
+        state: 'Karnataka',
+        city: 'Bengaluru',
+        hub: 'Kodihalli Aerospace Corridor',
+        deliveryPlace: 'CSIR-NAL Kodihalli, Bengaluru - 560017 (KA)',
+        quantity: 1,
+        unit: 'set',
+        targetBudget: 4800000,
+        material: 'Aerospace Tooling Steel & Stress-Relieved Structural Frame',
+        tolerance: 'Laser Tracker Certified · NAL/PUR/APMF/162/26',
+        certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
+        maxLeadDays: 60,
+        hoursLeft: 288,
+        closingDate: '2027-01-14T13:00:00+05:30',
+        sourcePortal: 'GeM · CSIR-NAL',
+        sourceUrl: 'https://nal.res.in/en/tenders',
+        description: 'Official GeM tender (NAL/PUR/APMF/162/26) for fabrication, precision machining, and dimensional certification of a Central Fuselage Assembly Jig Structure for CSIR-NAL Bengaluru. Bid closes 14-01-2027.',
+        competingBids: [
+            { bidder: 'AeroJig Precision MSME', city: 'Bengaluru', amount: 4590000, leadDays: 55, submittedAt: '4h ago' }
+        ]
+    },
+    {
+        id: 'GEM/2026/B/8428359',
+        title: 'Fabrication & Supply of Flap Nose Ribs, Nose Skins & Clip Metallic Tools',
+        buyer: 'CSIR - National Aerospace Laboratories (Govt. of India)',
+        orderType: 'PSU / Govt Tender',
+        category: 'CNC Machining',
+        state: 'Karnataka',
+        city: 'Bengaluru',
+        hub: 'Peenya / Kodihalli Aerospace Hub',
+        deliveryPlace: 'CSIR-NAL ACD, Bengaluru (KA)',
+        quantity: 45,
+        unit: 'sets',
+        targetBudget: 2650000,
+        material: 'Aerospace-Grade Aluminum Alloy & Tooling Steel',
+        tolerance: '±0.025 mm · NAL/PUR/ACD/221/26',
+        certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
+        maxLeadDays: 45,
+        hoursLeft: 286,
+        closingDate: '2027-01-14T11:00:00+05:30',
+        sourcePortal: 'GeM · CSIR-NAL',
+        sourceUrl: 'https://nal.res.in/en/tenders',
+        description: 'Official GeM tender (NAL/PUR/ACD/221/26) for CNC machining and sheet-forming of aerospace flap nose ribs, nose skins, and metallic clip tooling for CSIR-NAL. Bid closes 14-01-2027.',
+        competingBids: [
+            { bidder: 'Peenya AeroTool Works', city: 'Bengaluru', amount: 2510000, leadDays: 42, submittedAt: '6h ago' }
+        ]
+    },
+    {
+        id: 'GEM/2026/B/8413991',
+        title: 'Development, Fabrication & Supply of Smart Heater Controller Board',
+        buyer: 'CSIR - National Aerospace Laboratories (Govt. of India)',
+        orderType: 'PSU / Govt Tender',
+        category: 'PCB Assembly',
+        state: 'Karnataka',
+        city: 'Bengaluru',
+        hub: 'Electronic City / Kodihalli',
+        deliveryPlace: 'CSIR-NAL ALD, Bengaluru (KA)',
+        quantity: 50,
+        unit: 'boards',
+        targetBudget: 1350000,
+        material: 'Multi-Layer FR4 / High-Tg PCB + Industrial SMT BOM',
+        tolerance: 'IPC-A-610 Class 3 · NAL/PUR/ALD/231/26',
+        certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
+        maxLeadDays: 30,
+        hoursLeft: 120,
+        closingDate: '2027-01-07T11:00:00+05:30',
+        sourcePortal: 'GeM · CSIR-NAL',
+        sourceUrl: 'https://nal.res.in/en/tenders',
+        description: 'Official GeM tender (NAL/PUR/ALD/231/26) for PCB fabrication, SMT assembly, firmware integration, and environmental burn-in of Smart Heater Controller Boards. Bid closes 07-01-2027.',
+        competingBids: [
+            { bidder: 'Deccan Avionics EMS', city: 'Bengaluru', amount: 1285000, leadDays: 28, submittedAt: '3h ago' }
+        ]
+    },
+    {
+        id: 'GEM/2026/B/8428116',
+        title: 'Metal Tools & FRP Moulds (Resin Infusion) for Saras Mk-II Nacelle Panels',
+        buyer: 'CSIR - National Aerospace Laboratories (Govt. of India)',
+        orderType: 'PSU / Govt Tender',
+        category: 'Injection Molding',
+        state: 'Karnataka',
+        city: 'Bengaluru',
+        hub: 'Jigani / Peenya Tooling Cluster',
+        deliveryPlace: 'CSIR-NAL, Bengaluru (KA)',
+        quantity: 12,
+        unit: 'moulds',
+        targetBudget: 3400000,
+        material: 'CNC-Machined Metal Master Tools & Resin-Infusion FRP Moulds',
+        tolerance: 'Vacuum Tight · NAL/PUR/ACD/212/26',
+        certifications: ['ISO 9001:2015', 'AS9100D', 'MSE Preference (PPP-2012)'],
+        maxLeadDays: 50,
+        hoursLeft: 286,
+        closingDate: '2027-01-14T11:00:00+05:30',
+        sourcePortal: 'GeM · CSIR-NAL',
+        sourceUrl: 'https://nal.res.in/en/tenders',
+        description: 'Official GeM tender (NAL/PUR/ACD/212/26) for manufacturing metal master tools and fiber-reinforced plastic moulds using resin infusion for Saras Mk-II nacelle panels. Bid closes 14-01-2027.',
+        competingBids: [
+            { bidder: 'Karnataka Tooling MSME', city: 'Bengaluru', amount: 3240000, leadDays: 48, submittedAt: '5h ago' }
+        ]
+    },
+    {
+        id: 'BHEL-HPEP-FR9E-2027',
+        title: 'Machining of Stage 3 Nozzle FR9E & HP Moving Blades (BHEL RC Puram)',
+        buyer: 'Bharat Heavy Electricals Limited (BHEL HPEP — PSU)',
+        orderType: 'PSU / Govt Tender',
+        category: 'CNC Machining',
+        state: 'Telangana',
+        city: 'Hyderabad',
+        hub: 'RC Puram / Patancheru Industrial Area',
+        deliveryPlace: 'BHEL HPEP, Ramachandrapuram, Sangareddy (TS)',
+        quantity: 180,
+        unit: 'pcs',
+        targetBudget: 3150000,
+        material: 'BHEL Free-Issue Alloy Steel / Forged Blanks',
+        tolerance: '5-Axis Chord Length Machining · Class A',
+        certifications: ['ISO 9001:2015', 'BHEL MSE Registered'],
+        maxLeadDays: 60,
+        hoursLeft: 44,
+        closingDate: '2027-01-04T11:00:00+05:30',
+        sourcePortal: 'BHEL e-Procurement (GePNIC)',
+        sourceUrl: 'https://eprocurebhel.co.in/',
+        description: 'Two-cover open subcontracting tender at BHEL HPEP Hyderabad for chord-length precision CNC machining of Stage 3 FR9E gas turbine nozzles and HP moving blades.',
+        competingBids: [
+            { bidder: 'Telangana TurboMach MSME', city: 'Hyderabad', amount: 2990000, leadDays: 56, submittedAt: '2h ago' }
+        ]
+    },
+    {
+        id: 'BHEL-BPL-22510228715',
+        title: 'Complete Machining of Stator Sole Plate Assembly (Dibang Project)',
+        buyer: 'Bharat Heavy Electricals Limited (BHEL Bhopal — PSU)',
+        orderType: 'PSU / Govt Tender',
+        category: 'Casting & Forging',
+        state: 'Madhya Pradesh',
+        city: 'Bhopal',
+        hub: 'Govindpura / BHEL Ancillary Estate',
+        deliveryPlace: 'BHEL Piplani Plant, Bhopal (MP)',
+        quantity: 16,
+        unit: 'units',
+        targetBudget: 2950000,
+        material: 'Heavy Cast / Fabricated Steel (~860 kg/unit)',
+        tolerance: 'Drawing 22510228715 REV-00 · 96 kg scrap/unit',
+        certifications: ['ISO 9001:2015', 'BHEL Ancillary Class A'],
+        maxLeadDays: 28,
+        hoursLeft: 26,
+        closingDate: '2027-01-02T18:00:00+05:30',
+        sourcePortal: 'BHEL e-Procurement (GePNIC)',
+        sourceUrl: 'https://eprocurebhel.co.in/',
+        description: 'Heavy-duty plano-milling and boring of Stator Sole Plate assemblies (~860 kg per unit) to BHEL drawing 22510228715 REV-00 for the Dibang Hydroelectric Project.',
+        competingBids: [
+            { bidder: 'Malwa Heavy Machining', city: 'Bhopal', amount: 2810000, leadDays: 26, submittedAt: '3h ago' }
+        ]
+    },
+    {
+        id: 'GEM/2026/B/8198173',
+        title: 'Precision Tooling & CNC Component Batch — Indo German Tool Room',
+        buyer: 'Ministry of MSME — Development Commissioner (IGTR Aurangabad)',
+        orderType: 'PSU / Govt Tender',
+        category: 'CNC Machining',
+        state: 'Maharashtra',
+        city: 'Aurangabad',
+        hub: 'Waluj / Chikalthana MIDC',
+        deliveryPlace: 'Indo German Tool Room, Aurangabad (MH)',
+        quantity: 300,
+        unit: 'pcs',
+        targetBudget: 1680000,
+        material: 'EN24 / H13 Tool Steel, Heat-Treated & Ground',
+        tolerance: '±0.01 mm · Udyam MSE Purchase Preference',
+        certifications: ['ISO 9001:2015', 'Udyam MSE Eligible'],
+        maxLeadDays: 35,
+        hoursLeft: 78,
+        sourcePortal: 'GeM · Ministry of MSME',
+        sourceUrl: 'https://bidplus.gem.gov.in/showbidDocument/10078178',
+        description: 'Official GeM bid (GEM/2026/B/8198173) published by Indo German Tool Room (Ministry of MSME), Aurangabad with Public Procurement Policy MSE Purchase Preference.',
+        competingBids: [
+            { bidder: 'Marathwada ToolCraft', city: 'Aurangabad', amount: 1595000, leadDays: 32, submittedAt: '5h ago' }
+        ]
+    },
+    {
+        id: 'GEM/2026/B/SSB-10027015',
+        title: 'Twill Weave Cotton Drill Fabrics (IS 177:1989 Q2) — 14,905 Metres',
+        buyer: 'Sashastra Seema Bal (SSB) — Ministry of Home Affairs',
+        orderType: 'PSU / Govt Tender',
+        category: 'Textile Production',
+        state: 'Delhi NCR',
+        city: 'New Delhi',
+        hub: 'FHQ SSB New Delhi / NCR Textile Hub',
+        deliveryPlace: 'FHQ Sashastra Seema Bal, New Delhi',
+        quantity: 14905,
+        unit: 'metres',
+        targetBudget: 2385000,
+        material: '100% Cotton Twill Weave Drill Cloth (IS 177:1989 Q2)',
+        tolerance: 'BIS IS 177:1989 · MSE OEM Purchase Preference',
+        certifications: ['ISO 9001:2015', 'Udyam MSE OEM'],
+        maxLeadDays: 40,
+        hoursLeft: 96,
+        sourcePortal: 'GeM · Ministry of Home Affairs',
+        sourceUrl: 'https://bidplus.gem.gov.in/showbidDocument/10027015',
+        description: 'Official GeM tender for 14,905 metres of Twill Weave Cotton Drill cloth per IS 177:1989 (Q2) for Sashastra Seema Bal (CAPF). Purchase preference strictly for Udyam-verified MSE manufacturers.',
+        competingBids: [
+            { bidder: 'Panipat Defence Textiles', city: 'Noida', amount: 2260000, leadDays: 36, submittedAt: '4h ago' }
+        ]
     }
 ];
+
+const ONDC_SYNCED_ORDERS_KEY = 'makrbazar_ondc_synced_orders_v1';
+
+// Merge any live ONDC B2B RFQs synced from ondc.html into SEED_ORDERS
+(function loadOndcSyncedOrders() {
+    try {
+        const raw = localStorage.getItem(ONDC_SYNCED_ORDERS_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return;
+        const existingIds = new Set(SEED_ORDERS.map(o => o.id));
+        parsed.forEach(order => {
+            if (!order || !order.id || existingIds.has(order.id)) return;
+            SEED_ORDERS.unshift(order);
+            existingIds.add(order.id);
+        });
+    } catch {
+        // ignore storage errors
+    }
+})();
 
 // Helpers
 function escapeHtml(value) {
@@ -430,12 +657,20 @@ function initOrderDeadlines() {
         stored = {};
     }
     const now = Date.now();
-    const allExpired = SEED_ORDERS.every(
+    const dynamicOrders = SEED_ORDERS.filter(o => !o.closingDate);
+    const allDynamicExpired = dynamicOrders.length > 0 && dynamicOrders.every(
         order => typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id]) && stored[order.id] <= now
     );
     let changed = false;
     SEED_ORDERS.forEach(order => {
-        if (!allExpired && typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id])) {
+        if (order.closingDate) {
+            const fixedTs = Date.parse(order.closingDate);
+            if (Number.isFinite(fixedTs)) {
+                order.expiresAt = fixedTs;
+                return;
+            }
+        }
+        if (!allDynamicExpired && typeof stored[order.id] === 'number' && Number.isFinite(stored[order.id])) {
             order.expiresAt = stored[order.id];
         } else {
             order.expiresAt = now + order.hoursLeft * 60 * 60 * 1000;
@@ -730,7 +965,7 @@ function saveStoredBids(bidsMap) {
             if (filters.matchedCapsOnly && userCaps.length > 0 && !userCaps.includes(o.category)) return false;
 
             if (q) {
-                const hay = `${o.id} ${o.title} ${o.buyer} ${o.state} ${o.city} ${o.hub} ${o.category} ${o.material}`.toLowerCase();
+                const hay = `${o.id} ${o.title} ${o.buyer} ${o.state} ${o.city} ${o.hub} ${o.category} ${o.material} ${o.sourcePortal || ''}`.toLowerCase();
                 if (!hay.includes(q)) return false;
             }
             return true;
@@ -784,19 +1019,27 @@ function saveStoredBids(bidsMap) {
             order.orderType === 'Export Order' ? 'badge-amber' :
             order.orderType === 'PSU / Govt Tender' ? 'badge-slate' : 'badge-blue';
 
+        const safeSourceUrl = order.sourceUrl && /^https?:\/\//i.test(order.sourceUrl) ? order.sourceUrl : '';
+        const sourceLinkHtml = safeSourceUrl
+            ? `<a href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noopener noreferrer" class="badge badge-blue" style="text-decoration:none;">↗ ${escapeHtml(order.sourcePortal || 'Official Portal')}</a>`
+            : (order.orderType === 'ONDC Network'
+                ? `<a href="ondc.html#workbench" class="badge badge-green" style="text-decoration:none;">ONDC Beckn Node ↗</a>`
+                : '');
+
         return `
-            <article class="${cardClass}" data-order-id="${order.id}">
+            <article class="${cardClass}" data-order-id="${escapeHtml(order.id)}">
                 <div class="order-card-top">
                     <div>
                         <div class="order-rfq-row">
-                            <span class="rfq-code">${order.id}</span>
-                            <span class="badge ${orderTypeBadgeClass}">${order.orderType}</span>
-                            <span class="badge badge-slate">${order.category}</span>
+                            <span class="rfq-code">${escapeHtml(order.id)}</span>
+                            <span class="badge ${orderTypeBadgeClass}">${escapeHtml(order.orderType)}</span>
+                            <span class="badge badge-slate">${escapeHtml(order.category)}</span>
+                            ${sourceLinkHtml}
                             ${isLocal ? '<span class="badge badge-blue">In Your State</span>' : ''}
                             ${myBidBadge}
                         </div>
-                        <h3 class="order-title">${order.title}</h3>
-                        <div class="order-buyer">Buyer: <strong>${order.buyer}</strong></div>
+                        <h3 class="order-title">${escapeHtml(order.title)}</h3>
+                        <div class="order-buyer">Buyer: <strong>${escapeHtml(order.buyer)}</strong></div>
                     </div>
                     <span class="countdown-pill ${isUrgent || closed ? 'urgent' : ''}">${formatTimeLeft(order)}</span>
                 </div>
@@ -804,15 +1047,15 @@ function saveStoredBids(bidsMap) {
                 <div class="order-place-box">
                     <div class="place-main">
                         <span>📍</span>
-                        <span>${order.hub}, ${order.city}, ${order.state}</span>
+                        <span>${escapeHtml(order.hub)}, ${escapeHtml(order.city)}, ${escapeHtml(order.state)}</span>
                     </div>
-                    <div class="place-delivery">Delivery: ${order.deliveryPlace}</div>
+                    <div class="place-delivery">Delivery: ${escapeHtml(order.deliveryPlace)}</div>
                 </div>
 
                 <div class="order-specs-grid">
                     <div class="spec-box">
                         <div class="spec-label">Quantity</div>
-                        <div class="spec-val">${order.quantity.toLocaleString('en-IN')} ${order.unit}</div>
+                        <div class="spec-val">${Number(order.quantity).toLocaleString('en-IN')} ${escapeHtml(order.unit)}</div>
                     </div>
                     <div class="spec-box">
                         <div class="spec-label">Target Budget</div>
@@ -820,13 +1063,13 @@ function saveStoredBids(bidsMap) {
                     </div>
                     <div class="spec-box">
                         <div class="spec-label">Max Lead Time</div>
-                        <div class="spec-val">${order.maxLeadDays} days</div>
+                        <div class="spec-val">${Number(order.maxLeadDays)} days</div>
                     </div>
                 </div>
 
                 <div class="order-tags">
-                    <span class="spec-tag">${order.material}</span>
-                    ${order.certifications.map(c => `<span class="spec-tag">✓ ${c}</span>`).join('')}
+                    <span class="spec-tag">${escapeHtml(order.material)}</span>
+                    ${(order.certifications || []).map(c => `<span class="spec-tag">✓ ${escapeHtml(c)}</span>`).join('')}
                 </div>
 
                 <div class="order-bid-footer">
@@ -1041,10 +1284,14 @@ function saveStoredBids(bidsMap) {
         const lowestCompeting = getLowestCompetingBid(order);
 
         // Header
+        const modalSourceBadge = order.sourceUrl && /^https?:\/\//i.test(order.sourceUrl)
+            ? `<a href="${escapeHtml(order.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="badge badge-blue" style="text-decoration:none;">↗ ${escapeHtml(order.sourcePortal || 'Official Tender Portal')}</a>`
+            : '';
         document.getElementById('modalBadgesRow').innerHTML = `
-            <span class="rfq-code">${order.id}</span>
-            <span class="badge badge-blue">${order.orderType}</span>
-            <span class="badge badge-slate">${order.category}</span>
+            <span class="rfq-code">${escapeHtml(order.id)}</span>
+            <span class="badge badge-blue">${escapeHtml(order.orderType)}</span>
+            <span class="badge badge-slate">${escapeHtml(order.category)}</span>
+            ${modalSourceBadge}
             <span class="countdown-pill ${isOrderClosed(order) || getOrderRemainingMs(order) < 16 * 3600000 ? 'urgent' : ''}">${formatTimeLeft(order)}</span>
         `;
         document.getElementById('modalOrderTitle').textContent = order.title;
@@ -1052,19 +1299,19 @@ function saveStoredBids(bidsMap) {
 
         // Place specs
         document.getElementById('modalPlaceSpecs').innerHTML = `
-            <div class="spec-detail-item"><div class="k">Order Industrial Cluster</div><div class="v">${order.hub}, ${order.city}</div></div>
-            <div class="spec-detail-item"><div class="k">State</div><div class="v">${order.state}</div></div>
-            <div class="spec-detail-item"><div class="k">Delivery Location</div><div class="v">${order.deliveryPlace}</div></div>
-            <div class="spec-detail-item"><div class="k">Max Delivery Timeline</div><div class="v">${order.maxLeadDays} Days</div></div>
+            <div class="spec-detail-item"><div class="k">Order Industrial Cluster</div><div class="v">${escapeHtml(order.hub)}, ${escapeHtml(order.city)}</div></div>
+            <div class="spec-detail-item"><div class="k">State</div><div class="v">${escapeHtml(order.state)}</div></div>
+            <div class="spec-detail-item"><div class="k">Delivery Location</div><div class="v">${escapeHtml(order.deliveryPlace)}</div></div>
+            <div class="spec-detail-item"><div class="k">Max Delivery Timeline</div><div class="v">${Number(order.maxLeadDays)} Days</div></div>
         `;
 
         // Technical specs
         document.getElementById('modalOrderDesc').textContent = order.description;
         document.getElementById('modalTechSpecs').innerHTML = `
-            <div class="spec-detail-item"><div class="k">Order Quantity</div><div class="v">${order.quantity.toLocaleString('en-IN')} ${order.unit}</div></div>
+            <div class="spec-detail-item"><div class="k">Order Quantity</div><div class="v">${Number(order.quantity).toLocaleString('en-IN')} ${escapeHtml(order.unit)}</div></div>
             <div class="spec-detail-item"><div class="k">Buyer Target Budget</div><div class="v">${formatINR(order.targetBudget)}</div></div>
-            <div class="spec-detail-item"><div class="k">Material</div><div class="v">${order.material}</div></div>
-            <div class="spec-detail-item"><div class="k">Quality &amp; Tolerance</div><div class="v">${order.tolerance}</div></div>
+            <div class="spec-detail-item"><div class="k">Material</div><div class="v">${escapeHtml(order.material)}</div></div>
+            <div class="spec-detail-item"><div class="k">Quality &amp; Tolerance</div><div class="v">${escapeHtml(order.tolerance)}</div></div>
         `;
 
         // Bid ladder
@@ -1083,13 +1330,34 @@ function saveStoredBids(bidsMap) {
 
         // Form pre-fill
         const closed = isOrderClosed(order);
+        const isExternalGovTender = order.orderType === 'PSU / Govt Tender' && order.sourceUrl && /^https?:\/\//i.test(order.sourceUrl);
         document.getElementById('bidUnitLabel').textContent = order.unit;
         document.getElementById('bidFormHeading').textContent = closed
             ? 'Auction Closed'
-            : (existingMyBid ? 'Revise Your Active Bid' : 'Place Your Competitive Bid');
+            : (isExternalGovTender
+                ? 'Prepare Local Bid Estimate (Official Filing on Govt Portal)'
+                : (existingMyBid ? 'Revise Your Active Bid' : 'Place Your Competitive Bid'));
         const submitBtn = document.getElementById('submitBidBtn');
-        submitBtn.textContent = closed ? 'Bidding Closed' : (existingMyBid ? 'Update Bid' : 'Submit Competitive Bid');
+        submitBtn.textContent = closed
+            ? 'Bidding Closed'
+            : (isExternalGovTender
+                ? (existingMyBid ? 'Update Local Draft' : 'Save Local Bid Draft')
+                : (existingMyBid ? 'Update Bid' : 'Submit Competitive Bid'));
         submitBtn.disabled = closed;
+
+        let govNotice = document.getElementById('govTenderBidNotice');
+        if (isExternalGovTender) {
+            if (!govNotice) {
+                govNotice = document.createElement('div');
+                govNotice.id = 'govTenderBidNotice';
+                govNotice.style.cssText = 'margin:10px 0 14px;padding:12px 14px;background:#FEF3C7;border:1px solid #F59E0B;border-radius:10px;font-size:13px;color:#92400E;line-height:1.5;';
+                document.getElementById('bidFormHeading').after(govNotice);
+            }
+            govNotice.innerHTML = `<strong>Official Government Tender:</strong> Bids saved here are local pricing drafts on Makrbazar and are <strong>not transmitted</strong> to the procurement authority. Submit your official bid on <a href="${escapeHtml(order.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:#1D4ED8;font-weight:600;text-decoration:underline;">${escapeHtml(order.sourcePortal || 'the official government portal')} ↗</a>.`;
+            govNotice.style.display = 'block';
+        } else if (govNotice) {
+            govNotice.style.display = 'none';
+        }
         withdrawBidBtn.style.display = (!closed && existingMyBid) ? 'inline-flex' : 'none';
 
         const suggestedTotal = existingMyBid

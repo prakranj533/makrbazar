@@ -54,8 +54,8 @@
                         Every manufacturer listed on Makrbazar — from precision engineering to garment & textile production — is discoverable across the entire ONDC ecosystem. Connect with 200+ buyer apps like Paytm, Mystore, Pincode via the Beckn Protocol.
                     </p>
                     <div class="ondc-hero-actions">
-                        <a href="#register" class="btn btn-primary btn-lg">Register as Seller Node</a>
-                        <a href="#how-it-works" class="btn btn-ghost btn-lg">How It Works</a>
+                        <a href="#workbench" class="btn btn-primary btn-lg">Connect to ONDC Network</a>
+                        <a href="#register" class="btn btn-ghost btn-lg">Register as Seller Node</a>
                     </div>
                     <div class="ondc-trust-row">
                         <div class="ondc-trust-item">
@@ -417,6 +417,105 @@
                     <div class="stack-resource">
                         <a href="https://apisetu.gov.in" target="_blank" rel="noopener">API Setu PAN →</a>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive ONDC Beckn v1.2 B2B Workbench -->
+    <section id="workbench" style="padding:72px 0;background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;">
+        <div class="container">
+            <div class="section-header center" style="margin-bottom:36px;">
+                <span class="section-badge">Beckn Protocol v1.2 · ONDC B2B Connector</span>
+                <h2 class="section-title">Connect Makrbazar to the ONDC Network</h2>
+                <p style="max-width:700px;margin:10px auto 0;color:#475569;font-size:15px;">
+                    Configure your ONDC Subscriber Node, generate spec-compliant Beckn v1.2 <code>/search</code> and <code>/on_search</code> B2B catalog payloads, test via your Ed25519 signing proxy, and sync ONDC buyer RFQs directly into the MSME Order Board.
+                </p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start;">
+                <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(15,23,42,0.04);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;flex-wrap:wrap;">
+                        <h3 style="margin:0;font-size:18px;color:#0F172A;">Node &amp; Gateway Configuration</h3>
+                        <span id="ondcConnStatus" style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;">Staging Ready</span>
+                    </div>
+
+                    <form id="ondcWorkbenchForm" style="display:flex;flex-direction:column;gap:14px;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div>
+                                <label class="form-label" for="ondcEnv">ONDC Environment</label>
+                                <select id="ondcEnv" class="form-select">
+                                    <option value="staging">Staging (staging.gateway.proteantech.in)</option>
+                                    <option value="preprod">Pre-Prod (preprod.gateway.ondc.org)</option>
+                                    <option value="proxy">Custom Ed25519 Signing Proxy</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="ondcDomain">Beckn Domain</label>
+                                <select id="ondcDomain" class="form-select">
+                                    <option value="ONDC:B2B">ONDC:B2B (Industrial &amp; Manufacturing)</option>
+                                    <option value="ONDC:RET12">ONDC:RET12 (Apparel &amp; Textiles)</option>
+                                    <option value="ONDC:RET14">ONDC:RET14 (Electronics &amp; PCBA)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div>
+                                <label class="form-label" for="ondcSubscriberId">Subscriber ID (BPP)</label>
+                                <input id="ondcSubscriberId" type="text" class="form-input" value="makrbazar.com" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="ondcKeyId">Unique Key ID</label>
+                                <input id="ondcKeyId" type="text" class="form-input" value="makrbazar-ed25519-k1" required>
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div>
+                                <label class="form-label" for="ondcCity">Target City (STD Code)</label>
+                                <select id="ondcCity" class="form-select">
+                                    <option value="std:080|Bengaluru|Karnataka">std:080 — Bengaluru, Karnataka</option>
+                                    <option value="std:020|Pune|Maharashtra">std:020 — Pune, Maharashtra</option>
+                                    <option value="std:044|Chennai|Tamil Nadu">std:044 — Chennai, Tamil Nadu</option>
+                                    <option value="std:0421|Tiruppur|Tamil Nadu">std:0421 — Tiruppur, Tamil Nadu</option>
+                                    <option value="std:0281|Rajkot|Gujarat">std:0281 — Rajkot, Gujarat</option>
+                                    <option value="std:011|New Delhi|Delhi NCR">std:011 — Delhi NCR</option>
+                                    <option value="std:040|Hyderabad|Telangana">std:040 — Hyderabad, Telangana</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="ondcBppUri">BPP Callback URI</label>
+                                <input id="ondcBppUri" type="url" class="form-input" value="https://makrbazar.com/ondc/bpp" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="ondcProxyUrl">Backend Signing Proxy URL (optional — required for live Ed25519 gateway calls)</label>
+                            <input id="ondcProxyUrl" type="url" class="form-input" placeholder="https://api.makrbazar.com/ondc/proxy">
+                        </div>
+
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px;">
+                            <button type="button" id="ondcTestSearchBtn" class="btn btn-primary">Run Beckn /search</button>
+                            <button type="button" id="ondcGenCatalogBtn" class="btn btn-ghost">Generate /on_search Catalog</button>
+                            <button type="button" id="ondcSyncOrderBtn" class="btn btn-ghost" style="border-color:#16A34A;color:#15803D;">Sync Sample ONDC RFQ to MSME Board</button>
+                        </div>
+                        <div id="ondcWorkbenchMsg" style="font-size:13px;color:#475569;min-height:20px;"></div>
+                    </form>
+                </div>
+
+                <div style="background:#0F172A;color:#E2E8F0;border-radius:16px;padding:24px;overflow:hidden;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:12px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;">Beckn v1.2 Wire Payload</div>
+                            <div id="ondcEndpointDisplay" style="font-size:13px;color:#38BDF8;font-family:monospace;">POST https://staging.gateway.proteantech.in/search</div>
+                        </div>
+                        <button type="button" id="ondcCopyPayloadBtn" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;color:#E2E8F0;border-color:#334155;">Copy JSON</button>
+                    </div>
+                    <pre id="ondcPayloadOutput" style="margin:0;max-height:380px;overflow:auto;font-size:12px;line-height:1.55;background:#020617;padding:16px;border-radius:10px;border:1px solid #1E293B;color:#A5F3FC;white-space:pre-wrap;"></pre>
+                    <p style="margin:12px 0 0;font-size:12px;color:#94A3B8;line-height:1.5;">
+                        Note: Direct browser calls to ONDC Staging/Pre-Prod gateways are blocked by CORS and require server-side BLAKE-512 + Ed25519 <code>Authorization: Signature</code> signing. Supply your backend proxy URL above to dispatch live requests.
+                    </p>
                 </div>
             </div>
         </div>
