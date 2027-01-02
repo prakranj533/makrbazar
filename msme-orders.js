@@ -1033,15 +1033,15 @@ function saveStoredBids(bidsMap) {
                 <div class="order-place-box">
                     <div class="place-main">
                         <span>📍</span>
-                        <span>${order.hub}, ${order.city}, ${order.state}</span>
+                        <span>${escapeHtml(order.hub)}, ${escapeHtml(order.city)}, ${escapeHtml(order.state)}</span>
                     </div>
-                    <div class="place-delivery">Delivery: ${order.deliveryPlace}</div>
+                    <div class="place-delivery">Delivery: ${escapeHtml(order.deliveryPlace)}</div>
                 </div>
 
                 <div class="order-specs-grid">
                     <div class="spec-box">
                         <div class="spec-label">Quantity</div>
-                        <div class="spec-val">${order.quantity.toLocaleString('en-IN')} ${order.unit}</div>
+                        <div class="spec-val">${Number(order.quantity).toLocaleString('en-IN')} ${escapeHtml(order.unit)}</div>
                     </div>
                     <div class="spec-box">
                         <div class="spec-label">Target Budget</div>
@@ -1049,13 +1049,13 @@ function saveStoredBids(bidsMap) {
                     </div>
                     <div class="spec-box">
                         <div class="spec-label">Max Lead Time</div>
-                        <div class="spec-val">${order.maxLeadDays} days</div>
+                        <div class="spec-val">${Number(order.maxLeadDays)} days</div>
                     </div>
                 </div>
 
                 <div class="order-tags">
-                    <span class="spec-tag">${order.material}</span>
-                    ${order.certifications.map(c => `<span class="spec-tag">✓ ${c}</span>`).join('')}
+                    <span class="spec-tag">${escapeHtml(order.material)}</span>
+                    ${(order.certifications || []).map(c => `<span class="spec-tag">✓ ${escapeHtml(c)}</span>`).join('')}
                 </div>
 
                 <div class="order-bid-footer">
@@ -1285,19 +1285,19 @@ function saveStoredBids(bidsMap) {
 
         // Place specs
         document.getElementById('modalPlaceSpecs').innerHTML = `
-            <div class="spec-detail-item"><div class="k">Order Industrial Cluster</div><div class="v">${order.hub}, ${order.city}</div></div>
-            <div class="spec-detail-item"><div class="k">State</div><div class="v">${order.state}</div></div>
-            <div class="spec-detail-item"><div class="k">Delivery Location</div><div class="v">${order.deliveryPlace}</div></div>
-            <div class="spec-detail-item"><div class="k">Max Delivery Timeline</div><div class="v">${order.maxLeadDays} Days</div></div>
+            <div class="spec-detail-item"><div class="k">Order Industrial Cluster</div><div class="v">${escapeHtml(order.hub)}, ${escapeHtml(order.city)}</div></div>
+            <div class="spec-detail-item"><div class="k">State</div><div class="v">${escapeHtml(order.state)}</div></div>
+            <div class="spec-detail-item"><div class="k">Delivery Location</div><div class="v">${escapeHtml(order.deliveryPlace)}</div></div>
+            <div class="spec-detail-item"><div class="k">Max Delivery Timeline</div><div class="v">${Number(order.maxLeadDays)} Days</div></div>
         `;
 
         // Technical specs
         document.getElementById('modalOrderDesc').textContent = order.description;
         document.getElementById('modalTechSpecs').innerHTML = `
-            <div class="spec-detail-item"><div class="k">Order Quantity</div><div class="v">${order.quantity.toLocaleString('en-IN')} ${order.unit}</div></div>
+            <div class="spec-detail-item"><div class="k">Order Quantity</div><div class="v">${Number(order.quantity).toLocaleString('en-IN')} ${escapeHtml(order.unit)}</div></div>
             <div class="spec-detail-item"><div class="k">Buyer Target Budget</div><div class="v">${formatINR(order.targetBudget)}</div></div>
-            <div class="spec-detail-item"><div class="k">Material</div><div class="v">${order.material}</div></div>
-            <div class="spec-detail-item"><div class="k">Quality &amp; Tolerance</div><div class="v">${order.tolerance}</div></div>
+            <div class="spec-detail-item"><div class="k">Material</div><div class="v">${escapeHtml(order.material)}</div></div>
+            <div class="spec-detail-item"><div class="k">Quality &amp; Tolerance</div><div class="v">${escapeHtml(order.tolerance)}</div></div>
         `;
 
         // Bid ladder
