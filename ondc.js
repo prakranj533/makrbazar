@@ -250,6 +250,8 @@ function initOndcWorkbench() {
         });
     });
 
+    let lastProxyResult = null;
+
     document.getElementById('ondcTestSearchBtn')?.addEventListener('click', async () => {
         saveConfig();
         const payload = buildSearchPayload();
@@ -266,6 +268,9 @@ function initOndcWorkbench() {
                     body: JSON.stringify({ target: ONDC_ENDPOINTS[envEl.value]?.search || proxyUrl, payload })
                 });
                 const text = await res.text();
+                let parsed = null;
+                try { parsed = JSON.parse(text); } catch { /* non-JSON */ }
+                lastProxyResult = res.ok ? { status: res.status, data: parsed, raw: text, transactionId: payload.context.transaction_id } : null;
                 statusEl.textContent = res.ok ? `Connected (${res.status})` : `Proxy HTTP ${res.status}`;
                 statusEl.style.background = res.ok ? '#DCFCE7' : '#FEF3C7';
                 statusEl.style.color = res.ok ? '#166534' : '#92400E';
@@ -273,12 +278,14 @@ function initOndcWorkbench() {
                     ? `Live ONDC proxy responded HTTP ${res.status}.`
                     : `Proxy returned HTTP ${res.status}: ${text.slice(0, 140)}`;
             } catch (err) {
+                lastProxyResult = null;
                 statusEl.textContent = 'Proxy Unreachable';
                 statusEl.style.background = '#FEE2E2';
                 statusEl.style.color = '#991B1B';
                 msgEl.textContent = `Could not reach proxy (${err.message}). Verify CORS and TLS on your signing proxy.`;
             }
         } else {
+            lastProxyResult = null;
             msgEl.textContent = `Generated Beckn v1.2 /search payload (${payload.context.transaction_id}). Add a Backend Signing Proxy URL to execute live Ed25519-signed calls against ${ONDC_ENDPOINTS[envEl.value]?.search || 'ONDC Gateway'}.`;
         }
     });
@@ -296,11 +303,14 @@ function initOndcWorkbench() {
         const { stdCode, city, state } = getCityParts();
         const domain = domainEl.value;
         const category = domain === 'ONDC:RET12' ? 'Garment Manufacturing' : (domain === 'ONDC:RET14' ? 'PCB Assembly' : 'CNC Machining');
+        const isLiveProxy = Boolean(lastProxyResult && lastProxyResult.data);
         const id = `ONDC-${stdCode.replace('std:', '')}-${Date.now().toString().slice(-4)}`;
         const newOrder = {
             id,
-            title: `ONDC B2B Network RFQ — ${category} Batch (${city})`,
-            buyer: `ONDC Buyer Network (${domain} · ${stdCode})`,
+            title: `${isLiveProxy ? 'ONDC Proxy' : 'Sample ONDC Sandbox'} RFQ — ${category} Batch (${city})`,
+            buyer: isLiveProxy
+                ? `ONDC Proxy Buyer (${domain} · ${lastProxyResult.transactionId})`
+                : `ONDC Sandbox Sample (${domain} · ${stdCode})`,
             orderType: 'ONDC Network',
             category,
             state,
@@ -312,12 +322,14 @@ function initOndcWorkbench() {
             targetBudget: domain === 'ONDC:RET12' ? 960000 : 1450000,
             material: domain === 'ONDC:RET12' ? '100% Combed Cotton 220 GSM' : (domain === 'ONDC:RET14' ? '4-Layer FR4 Lead-Free SMT PCBA' : 'Aluminum 6061-T6 / SS304 Machined'),
             tolerance: `Beckn v1.2.5 · Subscriber ${subEl.value.trim() || 'makrbazar.com'}`,
-            certifications: ['ISO 9001:2015', 'ONDC Verified BPP'],
+            certifications: ['ISO 9001:2015', isLiveProxy ? 'ONDC Proxy Synced' : 'ONDC Sandbox Demo'],
             maxLeadDays: 21,
             hoursLeft: 48,
-            sourcePortal: `ONDC ${domain} (${stdCode})`,
+            sourcePortal: isLiveProxy ? `ONDC Proxy ${domain}` : `ONDC Sandbox Sample (${stdCode})`,
             sourceUrl: 'https://ondc.org/',
-            description: `Live ONDC B2B RFQ synced from the Makrbazar Beckn v1.2 Workbench for domain ${domain} in ${city} (${stdCode}). Ready for MSME reverse bidding.`,
+            description: isLiveProxy
+                ? `ONDC RFQ created from proxy response (${lastProxyResult.transactionId}) for domain ${domain} in ${city} (${stdCode}).`
+                : `Sample sandbox RFQ generated locally in the Beckn v1.2 Workbench for domain ${domain} in ${city} (${stdCode}). Configure a Backend Signing Proxy URL to ingest live ONDC buyer requests.`,
             competingBids: []
         };
         try {
