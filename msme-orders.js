@@ -909,12 +909,12 @@ function saveStoredBids(bidsMap) {
         ];
 
         container.innerHTML = cards.map(c => `
-            <button type="button" class="place-pill-card ${filters.state === c.state ? 'active' : ''}" data-state="${c.state}">
+            <button type="button" class="place-pill-card ${filters.state === c.state ? 'active' : ''}" data-state="${escapeHtml(c.state)}">
                 <div class="place-pill-name">
-                    <span>${c.label}${c.state === session.state ? ' ★' : ''}</span>
+                    <span>${escapeHtml(c.label)}${c.state === session.state ? ' ★' : ''}</span>
                     <span class="place-pill-count">${c.count}</span>
                 </div>
-                <div class="place-pill-hubs">${c.hubs}</div>
+                <div class="place-pill-hubs">${escapeHtml(c.hubs)}</div>
                 <div class="place-pill-value">${formatCroresLakhs(c.value)} open</div>
             </button>
         `).join('');
