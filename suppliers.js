@@ -305,9 +305,15 @@ sortSelect.addEventListener('change', function() {
             const ratingB = parseFloat(b.querySelector('.rating-value').textContent);
             return ratingB - ratingA;
         } else if (sortValue === 'projects') {
-            const projectsA = parseInt(a.querySelectorAll('.stat-value')[3].textContent.replace(/[^0-9]/g, ''));
-            const projectsB = parseInt(b.querySelectorAll('.stat-value')[3].textContent.replace(/[^0-9]/g, ''));
-            return projectsB - projectsA;
+            const getProjectsCount = (card) => {
+                const projectStat = Array.from(card.querySelectorAll('.supplier-stats-row .stat')).find(
+                    stat => stat.querySelector('.stat-label')?.textContent?.trim().toLowerCase() === 'projects'
+                );
+                if (!projectStat) return -1;
+                const val = parseInt((projectStat.querySelector('.stat-value')?.textContent || '').replace(/[^0-9]/g, ''), 10);
+                return Number.isNaN(val) ? -1 : val;
+            };
+            return getProjectsCount(b) - getProjectsCount(a);
         }
         return 0;
     });
