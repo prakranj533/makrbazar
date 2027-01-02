@@ -200,6 +200,15 @@ document.getElementById('clearFilters').addEventListener('click', () => {
 });
 
 // Quick chip filters
+const QUICK_FILTER_ALIASES = {
+    garment: ['garment', 'apparel', 'cut & sew', 'knitwear', 'uniform', 'fashion', 'private label'],
+    textile: ['textile', 'fabric', 'woven', 'weaving', 'dyeing', 'cotton', 'linen', 'printing'],
+    pcb: ['pcb', 'electronics', 'smt', 'box-build', 'assembly'],
+    '3d': ['3d', 'additive', 'prototyping', 'sla', 'sls'],
+    sheet: ['sheet', 'fabrication', 'laser', 'welding', 'stamping'],
+    injection: ['injection', 'molding', 'tooling', 'plastic']
+};
+
 const quickChips = document.querySelectorAll('.quick-chip');
 quickChips.forEach(chip => {
     chip.addEventListener('click', () => {
@@ -211,10 +220,10 @@ quickChips.forEach(chip => {
         if (filter === 'all') {
             supplierCards.forEach(card => card.style.display = 'block');
         } else {
-            // Demo filtering - in real app would filter by capability data attribute
+            const terms = QUICK_FILTER_ALIASES[filter.toLowerCase()] || [filter.toLowerCase()];
             supplierCards.forEach(card => {
                 const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent.toLowerCase());
-                const hasCapability = tags.some(tag => tag.includes(filter.toLowerCase()));
+                const hasCapability = tags.some(tag => terms.some(term => tag.includes(term)));
                 card.style.display = hasCapability ? 'block' : 'none';
             });
         }
