@@ -182,10 +182,24 @@ function resolveOndcDomainForMsme(capabilities) {
     return 'ONDC:B2B';
 }
 
+function resolveStdCodeForCity(city, state) {
+    const cityText = (city || '').trim().toLowerCase();
+    if (CITY_STD_CODE_MAP[cityText]) return CITY_STD_CODE_MAP[cityText];
+    const matchedKey = Object.keys(CITY_STD_CODE_MAP).find(key => cityText.includes(key));
+    if (matchedKey) return CITY_STD_CODE_MAP[matchedKey];
+    const stateText = (state || '').trim().toLowerCase();
+    if (stateText.includes('maharashtra')) return 'std:020';
+    if (stateText.includes('tamil nadu')) return 'std:044';
+    if (stateText.includes('gujarat')) return 'std:079';
+    if (stateText.includes('telangana')) return 'std:040';
+    if (stateText.includes('delhi') || stateText.includes('ncr')) return 'std:011';
+    if (stateText.includes('madhya pradesh')) return 'std:0755';
+    return 'std:080';
+}
+
 function linkMsmeToOndc(account) {
     if (!account) return null;
-    const cityKey = (account.city || '').trim().toLowerCase();
-    const stdCode = CITY_STD_CODE_MAP[cityKey] || 'std:080';
+    const stdCode = resolveStdCodeForCity(account.city, account.state);
     const domain = resolveOndcDomainForMsme(account.capabilities);
     const providerId = `MBZ-${stableSlugHash((account.udyamNo || account.id || account.companyName || 'msme').toLowerCase()).toUpperCase()}`;
 
